@@ -1,0 +1,134 @@
+{
+  "headline": {
+    "best_asset_by_sharpe": "DKNG",
+    "best_sharpe": 0.217,
+    "worst_asset_by_sharpe": "EWJ",
+    "worst_sharpe": -1.4972,
+    "avg_sharpe": -0.7168,
+    "avg_cumulative_return_pct": -21.0601
+  },
+  "leaderboard": [
+    {
+      "asset": "DKNG",
+      "sharpe": 0.217,
+      "cumulative_return_pct": 6.0549,
+      "max_drawdown_pct": -28.3037,
+      "sortino": 0.1972,
+      "turnover": 228.0,
+      "num_trades": 228
+    },
+    {
+      "asset": "NKE",
+      "sharpe": -0.3768,
+      "cumulative_return_pct": -15.8269,
+      "max_drawdown_pct": -25.0644,
+      "sortino": -0.3132,
+      "turnover": 270.0,
+      "num_trades": 270
+    },
+    {
+      "asset": "QQQ",
+      "sharpe": -0.47,
+      "cumulative_return_pct": -13.7509,
+      "max_drawdown_pct": -27.2248,
+      "sortino": -0.357,
+      "turnover": 270.0,
+      "num_trades": 270
+    },
+    {
+      "asset": "SPY",
+      "sharpe": -0.6256,
+      "cumulative_return_pct": -13.1698,
+      "max_drawdown_pct": -21.5568,
+      "sortino": -0.4874,
+      "turnover": 270.0,
+      "num_trades": 270
+    },
+    {
+      "asset": "FLUT",
+      "sharpe": -0.8673,
+      "cumulative_return_pct": -34.0437,
+      "max_drawdown_pct": -36.055,
+      "sortino": -0.6685,
+      "turnover": 270.0,
+      "num_trades": 270
+    },
+    {
+      "asset": "SONY",
+      "sharpe": -0.8747,
+      "cumulative_return_pct": -31.3235,
+      "max_drawdown_pct": -39.6899,
+      "sortino": -0.7561,
+      "turnover": 270.0,
+      "num_trades": 270
+    },
+    {
+      "asset": "DIS",
+      "sharpe": -1.2401,
+      "cumulative_return_pct": -37.2655,
+      "max_drawdown_pct": -40.1241,
+      "sortino": -0.9317,
+      "turnover": 270.0,
+      "num_trades": 270
+    },
+    {
+      "asset": "EWJ",
+      "sharpe": -1.4972,
+      "cumulative_return_pct": -29.1551,
+      "max_drawdown_pct": -30.4217,
+      "sortino": -1.2368,
+      "turnover": 270.0,
+      "num_trades": 270
+    }
+  ],
+  "excess_equity_ranking": [
+    {
+      "asset": "DKNG",
+      "strategy_terminal_equity": 1.0605,
+      "benchmark_terminal_equity": 0.4062,
+      "excess_equity": 0.6544
+    },
+    {
+      "asset": "NKE",
+      "strategy_terminal_equity": 0.8417,
+      "benchmark_terminal_equity": 0.4598,
+      "excess_equity": 0.382
+    },
+    {
+      "asset": "DIS",
+      "strategy_terminal_equity": 0.6273,
+      "benchmark_terminal_equity": 0.375,
+      "excess_equity": 0.2523
+    },
+    {
+      "asset": "QQQ",
+      "strategy_terminal_equity": 0.8625,
+      "benchmark_terminal_equity": 0.994,
+      "excess_equity": -0.1315
+    },
+    {
+      "asset": "SPY",
+      "strategy_terminal_equity": 0.8683,
+      "benchmark_terminal_equity": 1.0112,
+      "excess_equity": -0.1429
+    },
+    {
+      "asset": "EWJ",
+      "strategy_terminal_equity": 0.7084,
+      "benchmark_terminal_equity": 0.8525,
+      "excess_equity": -0.1441
+    },
+    {
+      "asset": "FLUT",
+      "strategy_terminal_equity": 0.6596,
+      "benchmark_terminal_equity": 0.8154,
+      "excess_equity": -0.1558
+    },
+    {
+      "asset": "SONY",
+      "strategy_terminal_equity": 0.6868,
+      "benchmark_terminal_equity": 0.8697,
+      "excess_equity": -0.1829
+    }
+  ]
+}

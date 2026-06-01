@@ -1,0 +1,20 @@
+{
+  "status": "completed_with_real_results",
+  "executive_summary": "This research pipeline tested whether Ohtani performance features map to next-session returns across 8 proxy assets under cost-aware assumptions. The distribution of results is mixed (1/8 assets with positive Sharpe), indicating asset-specific behavior rather than broad, robust alpha.",
+  "key_findings": [
+    "1 of 8 assets produced positive Sharpe ratios under the baseline rule.",
+    "Top baseline Sharpe: DKNG (0.217).",
+    "Weakest baseline Sharpe: EWJ (-1.497).",
+    "Average cumulative return: -21.06%; median cumulative return: -22.49%.",
+    "Average max drawdown across assets: -31.06%.",
+    "Results include transaction costs and slippage via the project backtest engine.",
+    "Observed effects should be treated as exploratory and non-causal."
+  ],
+  "limitations": [
+    "Signal quality is unstable across assets and likely regime-dependent.",
+    "Proxy assets are only indirectly related to baseball-driven attention and sentiment.",
+    "Daily bars are a coarse execution proxy and may overstate implementability.",
+    "Multiple-testing and small-sample risks remain meaningful."
+  ],
+  "verdict": "weak_and_asset_specific_signal"
+}
