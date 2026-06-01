@@ -1,0 +1,22 @@
+{
+  "games": {
+    "rows": 1111,
+    "duplicate_game_dates": 0,
+    "missing_game_date": 0
+  },
+  "market": {
+    "rows": 15416,
+    "assets": [
+      "DIS",
+      "DKNG",
+      "EWJ",
+      "FLUT",
+      "NKE",
+      "QQQ",
+      "SONY",
+      "SPY"
+    ],
+    "missing_dates": 0,
+    "missing_close": 0
+  }
+}

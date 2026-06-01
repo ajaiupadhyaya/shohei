@@ -1,0 +1,35 @@
+{
+  "generated_at_utc": "2026-06-01T16:02:55Z",
+  "schema_version": "v1",
+  "input_paths": {
+    "feature_store": "/Users/ajaiupadhyaya/Documents/shohei/data/processed/feature_store.parquet",
+    "backtest_metrics": "/Users/ajaiupadhyaya/Documents/shohei/data/processed/backtest_metrics.csv",
+    "backtest_trades": "/Users/ajaiupadhyaya/Documents/shohei/data/processed/backtest_trades.parquet",
+    "validation_report": "/Users/ajaiupadhyaya/Documents/shohei/reports/validation_report.json"
+  },
+  "input_file_mtime_utc": {
+    "feature_store": "2026-06-01T15:54:44Z",
+    "backtest_metrics": "2026-06-01T15:54:47Z",
+    "backtest_trades": "2026-06-01T15:54:47Z",
+    "validation_report": "2026-06-01T15:54:44Z"
+  },
+  "row_counts": {
+    "feature_store": 5995,
+    "backtest_metrics": 8,
+    "backtest_trades": 5995
+  },
+  "assets": [
+    "DIS",
+    "DKNG",
+    "EWJ",
+    "FLUT",
+    "NKE",
+    "QQQ",
+    "SONY",
+    "SPY"
+  ],
+  "date_window": {
+    "start": "2018-03-06",
+    "end": "2025-11-03"
+  }
+}

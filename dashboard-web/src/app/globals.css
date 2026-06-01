@@ -3,17 +3,17 @@
 @tailwind utilities;
 
 body {
-  color: #e2e8f0;
+  color: #5b4634;
   background:
-    radial-gradient(circle at 15% 0%, rgba(16, 185, 129, 0.16), transparent 36%),
-    radial-gradient(circle at 90% 20%, rgba(56, 189, 248, 0.12), transparent 32%),
-    radial-gradient(circle at top left, #0f172a, #020617 50%);
+    radial-gradient(circle at 12% 2%, rgba(209, 145, 89, 0.2), transparent 32%),
+    radial-gradient(circle at 86% 18%, rgba(186, 144, 100, 0.16), transparent 30%),
+    linear-gradient(145deg, #f5ede3 0%, #efe3d4 45%, #f9f1e6 100%);
   min-height: 100vh;
   letter-spacing: 0.005em;
 }
 
 * {
-  border-color: rgb(30 41 59);
+  border-color: #dccdb9;
 }
 
 @layer utilities {

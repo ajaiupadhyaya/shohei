@@ -32,16 +32,16 @@ export function D3CorrelationHeatmap({ correlations }: Props) {
 
     const xScale = scaleBand(labels, [margin.left, width - margin.right]).padding(0.05);
     const yScale = scaleBand(labels, [margin.top, height - margin.bottom]).padding(0.05);
-    const color = scaleLinear<string>().domain([-1, 0, 1]).range(["#6d28d9", "#111827", "#14b8a6"]);
+    const color = scaleLinear<string>().domain([-1, 0, 1]).range(["#ad7f68", "#f6e7d5", "#6f8c71"]);
 
     return { width, height, labels, xScale, yScale, color };
   }, [correlations.columns]);
 
   return (
-    <div className="rounded-3xl border border-slate-800/80 bg-slate-950/60 p-4 shadow-[0_20px_80px_-36px_rgba(56,189,248,0.25)] backdrop-blur">
+    <div className="rounded-3xl border border-[#dccdb9] bg-[#fffaf3]/90 p-4 shadow-[0_24px_48px_-34px_rgba(98,72,44,0.35)] backdrop-blur">
       <div className="mb-3 flex items-center justify-between">
-        <h3 className="text-sm font-semibold text-slate-100">D3 correlation grid</h3>
-        <span className="text-xs text-slate-400">
+        <h3 className="text-sm font-semibold text-[#2f2013]">D3 correlation grid</h3>
+        <span className="text-xs text-[#8a725d]">
           {hovered ? `${formatLabel(hovered.y)} vs ${formatLabel(hovered.x)}: ${hovered.value.toFixed(3)}` : "Hover a cell"}
         </span>
       </div>
@@ -66,7 +66,7 @@ export function D3CorrelationHeatmap({ correlations }: Props) {
               height={chart.yScale.bandwidth()}
               rx={4}
               fill={chart.color(cell.value)}
-              stroke={hovered && hovered.x === cell.x && hovered.y === cell.y ? "#e2e8f0" : "#0f172a"}
+              stroke={hovered && hovered.x === cell.x && hovered.y === cell.y ? "#694f3a" : "#e8d7c3"}
               strokeWidth={hovered && hovered.x === cell.x && hovered.y === cell.y ? 1.2 : 0.3}
               opacity={hovered && hovered.x === cell.x && hovered.y === cell.y ? 1 : 0.92}
               onMouseEnter={() => setHovered(cell)}
@@ -87,7 +87,7 @@ export function D3CorrelationHeatmap({ correlations }: Props) {
               y={60}
               textAnchor="end"
               transform={`rotate(-35 ${x + chart.xScale.bandwidth() / 2} 60)`}
-              className="fill-slate-400 text-[10px]"
+              className="fill-[#8a725d] text-[10px]"
             >
               {formatLabel(label)}
             </text>
@@ -105,7 +105,7 @@ export function D3CorrelationHeatmap({ correlations }: Props) {
               x={140}
               y={y + chart.yScale.bandwidth() / 2 + 3}
               textAnchor="end"
-              className="fill-slate-400 text-[10px]"
+              className="fill-[#8a725d] text-[10px]"
             >
               {formatLabel(label)}
             </text>

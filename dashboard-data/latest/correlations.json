@@ -1,0 +1,420 @@
+{
+  "columns": [
+    "ohtani_index_simple",
+    "ohtani_index_z",
+    "attention_shock",
+    "bad_game_shock",
+    "rolling_3_game_index",
+    "rolling_10_game_index",
+    "prior_1d_return",
+    "rolling_vol_20d",
+    "ret_next_close_to_close"
+  ],
+  "matrix": [
+    {
+      "x": "ohtani_index_simple",
+      "y": "ohtani_index_simple",
+      "value": 1.0
+    },
+    {
+      "x": "ohtani_index_simple",
+      "y": "ohtani_index_z",
+      "value": 0.8949
+    },
+    {
+      "x": "ohtani_index_simple",
+      "y": "attention_shock",
+      "value": 0.5337
+    },
+    {
+      "x": "ohtani_index_simple",
+      "y": "bad_game_shock",
+      "value": -0.1358
+    },
+    {
+      "x": "ohtani_index_simple",
+      "y": "rolling_3_game_index",
+      "value": 0.5126
+    },
+    {
+      "x": "ohtani_index_simple",
+      "y": "rolling_10_game_index",
+      "value": 0.3689
+    },
+    {
+      "x": "ohtani_index_simple",
+      "y": "prior_1d_return",
+      "value": -0.0011
+    },
+    {
+      "x": "ohtani_index_simple",
+      "y": "rolling_vol_20d",
+      "value": -0.0324
+    },
+    {
+      "x": "ohtani_index_simple",
+      "y": "ret_next_close_to_close",
+      "value": 0.0162
+    },
+    {
+      "x": "ohtani_index_z",
+      "y": "ohtani_index_simple",
+      "value": 0.8949
+    },
+    {
+      "x": "ohtani_index_z",
+      "y": "ohtani_index_z",
+      "value": 1.0
+    },
+    {
+      "x": "ohtani_index_z",
+      "y": "attention_shock",
+      "value": 0.6425
+    },
+    {
+      "x": "ohtani_index_z",
+      "y": "bad_game_shock",
+      "value": -0.1667
+    },
+    {
+      "x": "ohtani_index_z",
+      "y": "rolling_3_game_index",
+      "value": 0.4485
+    },
+    {
+      "x": "ohtani_index_z",
+      "y": "rolling_10_game_index",
+      "value": 0.304
+    },
+    {
+      "x": "ohtani_index_z",
+      "y": "prior_1d_return",
+      "value": 0.0203
+    },
+    {
+      "x": "ohtani_index_z",
+      "y": "rolling_vol_20d",
+      "value": -0.0421
+    },
+    {
+      "x": "ohtani_index_z",
+      "y": "ret_next_close_to_close",
+      "value": 0.0253
+    },
+    {
+      "x": "attention_shock",
+      "y": "ohtani_index_simple",
+      "value": 0.5337
+    },
+    {
+      "x": "attention_shock",
+      "y": "ohtani_index_z",
+      "value": 0.6425
+    },
+    {
+      "x": "attention_shock",
+      "y": "attention_shock",
+      "value": 1.0
+    },
+    {
+      "x": "attention_shock",
+      "y": "bad_game_shock",
+      "value": -0.0679
+    },
+    {
+      "x": "attention_shock",
+      "y": "rolling_3_game_index",
+      "value": 0.2624
+    },
+    {
+      "x": "attention_shock",
+      "y": "rolling_10_game_index",
+      "value": 0.2048
+    },
+    {
+      "x": "attention_shock",
+      "y": "prior_1d_return",
+      "value": -0.0098
+    },
+    {
+      "x": "attention_shock",
+      "y": "rolling_vol_20d",
+      "value": 0.0227
+    },
+    {
+      "x": "attention_shock",
+      "y": "ret_next_close_to_close",
+      "value": 0.0269
+    },
+    {
+      "x": "bad_game_shock",
+      "y": "ohtani_index_simple",
+      "value": -0.1358
+    },
+    {
+      "x": "bad_game_shock",
+      "y": "ohtani_index_z",
+      "value": -0.1667
+    },
+    {
+      "x": "bad_game_shock",
+      "y": "attention_shock",
+      "value": -0.0679
+    },
+    {
+      "x": "bad_game_shock",
+      "y": "bad_game_shock",
+      "value": 1.0
+    },
+    {
+      "x": "bad_game_shock",
+      "y": "rolling_3_game_index",
+      "value": -0.0796
+    },
+    {
+      "x": "bad_game_shock",
+      "y": "rolling_10_game_index",
+      "value": -0.0528
+    },
+    {
+      "x": "bad_game_shock",
+      "y": "prior_1d_return",
+      "value": 0.001
+    },
+    {
+      "x": "bad_game_shock",
+      "y": "rolling_vol_20d",
+      "value": -0.0281
+    },
+    {
+      "x": "bad_game_shock",
+      "y": "ret_next_close_to_close",
+      "value": 0.0104
+    },
+    {
+      "x": "rolling_3_game_index",
+      "y": "ohtani_index_simple",
+      "value": 0.5126
+    },
+    {
+      "x": "rolling_3_game_index",
+      "y": "ohtani_index_z",
+      "value": 0.4485
+    },
+    {
+      "x": "rolling_3_game_index",
+      "y": "attention_shock",
+      "value": 0.2624
+    },
+    {
+      "x": "rolling_3_game_index",
+      "y": "bad_game_shock",
+      "value": -0.0796
+    },
+    {
+      "x": "rolling_3_game_index",
+      "y": "rolling_3_game_index",
+      "value": 1.0
+    },
+    {
+      "x": "rolling_3_game_index",
+      "y": "rolling_10_game_index",
+      "value": 0.6067
+    },
+    {
+      "x": "rolling_3_game_index",
+      "y": "prior_1d_return",
+      "value": 0.0319
+    },
+    {
+      "x": "rolling_3_game_index",
+      "y": "rolling_vol_20d",
+      "value": -0.0575
+    },
+    {
+      "x": "rolling_3_game_index",
+      "y": "ret_next_close_to_close",
+      "value": 0.0503
+    },
+    {
+      "x": "rolling_10_game_index",
+      "y": "ohtani_index_simple",
+      "value": 0.3689
+    },
+    {
+      "x": "rolling_10_game_index",
+      "y": "ohtani_index_z",
+      "value": 0.304
+    },
+    {
+      "x": "rolling_10_game_index",
+      "y": "attention_shock",
+      "value": 0.2048
+    },
+    {
+      "x": "rolling_10_game_index",
+      "y": "bad_game_shock",
+      "value": -0.0528
+    },
+    {
+      "x": "rolling_10_game_index",
+      "y": "rolling_3_game_index",
+      "value": 0.6067
+    },
+    {
+      "x": "rolling_10_game_index",
+      "y": "rolling_10_game_index",
+      "value": 1.0
+    },
+    {
+      "x": "rolling_10_game_index",
+      "y": "prior_1d_return",
+      "value": 0.0222
+    },
+    {
+      "x": "rolling_10_game_index",
+      "y": "rolling_vol_20d",
+      "value": -0.0872
+    },
+    {
+      "x": "rolling_10_game_index",
+      "y": "ret_next_close_to_close",
+      "value": 0.0397
+    },
+    {
+      "x": "prior_1d_return",
+      "y": "ohtani_index_simple",
+      "value": -0.0011
+    },
+    {
+      "x": "prior_1d_return",
+      "y": "ohtani_index_z",
+      "value": 0.0203
+    },
+    {
+      "x": "prior_1d_return",
+      "y": "attention_shock",
+      "value": -0.0098
+    },
+    {
+      "x": "prior_1d_return",
+      "y": "bad_game_shock",
+      "value": 0.001
+    },
+    {
+      "x": "prior_1d_return",
+      "y": "rolling_3_game_index",
+      "value": 0.0319
+    },
+    {
+      "x": "prior_1d_return",
+      "y": "rolling_10_game_index",
+      "value": 0.0222
+    },
+    {
+      "x": "prior_1d_return",
+      "y": "prior_1d_return",
+      "value": 1.0
+    },
+    {
+      "x": "prior_1d_return",
+      "y": "rolling_vol_20d",
+      "value": 0.034
+    },
+    {
+      "x": "prior_1d_return",
+      "y": "ret_next_close_to_close",
+      "value": 0.0113
+    },
+    {
+      "x": "rolling_vol_20d",
+      "y": "ohtani_index_simple",
+      "value": -0.0324
+    },
+    {
+      "x": "rolling_vol_20d",
+      "y": "ohtani_index_z",
+      "value": -0.0421
+    },
+    {
+      "x": "rolling_vol_20d",
+      "y": "attention_shock",
+      "value": 0.0227
+    },
+    {
+      "x": "rolling_vol_20d",
+      "y": "bad_game_shock",
+      "value": -0.0281
+    },
+    {
+      "x": "rolling_vol_20d",
+      "y": "rolling_3_game_index",
+      "value": -0.0575
+    },
+    {
+      "x": "rolling_vol_20d",
+      "y": "rolling_10_game_index",
+      "value": -0.0872
+    },
+    {
+      "x": "rolling_vol_20d",
+      "y": "prior_1d_return",
+      "value": 0.034
+    },
+    {
+      "x": "rolling_vol_20d",
+      "y": "rolling_vol_20d",
+      "value": 1.0
+    },
+    {
+      "x": "rolling_vol_20d",
+      "y": "ret_next_close_to_close",
+      "value": 0.0014
+    },
+    {
+      "x": "ret_next_close_to_close",
+      "y": "ohtani_index_simple",
+      "value": 0.0162
+    },
+    {
+      "x": "ret_next_close_to_close",
+      "y": "ohtani_index_z",
+      "value": 0.0253
+    },
+    {
+      "x": "ret_next_close_to_close",
+      "y": "attention_shock",
+      "value": 0.0269
+    },
+    {
+      "x": "ret_next_close_to_close",
+      "y": "bad_game_shock",
+      "value": 0.0104
+    },
+    {
+      "x": "ret_next_close_to_close",
+      "y": "rolling_3_game_index",
+      "value": 0.0503
+    },
+    {
+      "x": "ret_next_close_to_close",
+      "y": "rolling_10_game_index",
+      "value": 0.0397
+    },
+    {
+      "x": "ret_next_close_to_close",
+      "y": "prior_1d_return",
+      "value": 0.0113
+    },
+    {
+      "x": "ret_next_close_to_close",
+      "y": "rolling_vol_20d",
+      "value": 0.0014
+    },
+    {
+      "x": "ret_next_close_to_close",
+      "y": "ret_next_close_to_close",
+      "value": 1.0
+    }
+  ]
+}

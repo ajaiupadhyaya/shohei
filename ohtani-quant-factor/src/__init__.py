@@ -1,0 +1,1 @@
+"""Ohtani quant factor package."""

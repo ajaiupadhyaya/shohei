@@ -1,0 +1,66 @@
+{
+  "attention_shock": [
+    {
+      "horizon_days": 1,
+      "avg_return_pct": 0.1196,
+      "median_return_pct": 0.0478,
+      "observations": 810
+    },
+    {
+      "horizon_days": 2,
+      "avg_return_pct": -0.0649,
+      "median_return_pct": -0.0415,
+      "observations": 810
+    },
+    {
+      "horizon_days": 3,
+      "avg_return_pct": 0.0788,
+      "median_return_pct": 0.0439,
+      "observations": 810
+    },
+    {
+      "horizon_days": 4,
+      "avg_return_pct": -0.0289,
+      "median_return_pct": 0.0259,
+      "observations": 810
+    },
+    {
+      "horizon_days": 5,
+      "avg_return_pct": -0.151,
+      "median_return_pct": -0.0538,
+      "observations": 802
+    }
+  ],
+  "bad_game_shock": [
+    {
+      "horizon_days": 1,
+      "avg_return_pct": 0.1033,
+      "median_return_pct": 0.0609,
+      "observations": 172
+    },
+    {
+      "horizon_days": 2,
+      "avg_return_pct": -0.3577,
+      "median_return_pct": -0.0913,
+      "observations": 172
+    },
+    {
+      "horizon_days": 3,
+      "avg_return_pct": -0.3118,
+      "median_return_pct": -0.082,
+      "observations": 172
+    },
+    {
+      "horizon_days": 4,
+      "avg_return_pct": 0.0129,
+      "median_return_pct": 0.1407,
+      "observations": 172
+    },
+    {
+      "horizon_days": 5,
+      "avg_return_pct": 0.5923,
+      "median_return_pct": 0.1553,
+      "observations": 172
+    }
+  ]
+}
