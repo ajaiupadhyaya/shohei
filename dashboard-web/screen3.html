@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Ohtani Factor | Quant Research Console</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;family=Source+Sans+3:ital,wght@0,200..900;1,200..900&amp;family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@100..900&amp;family=Playfair+Display:wght@100..900&amp;family=Source+Sans+3:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-container": "#1a1c1c",
+                        "on-tertiary-fixed": "#1a1c1c",
+                        "error": "#ba1a1a",
+                        "primary-fixed": "#e5e2e1",
+                        "on-surface": "#1a1c1c",
+                        "surface-container-high": "#e8e8e8",
+                        "on-primary": "#ffffff",
+                        "on-secondary-fixed": "#3b0900",
+                        "data-muted": "#8C8C8C",
+                        "on-tertiary-fixed-variant": "#454747",
+                        "surface-container-highest": "#e2e2e2",
+                        "surface-dim": "#dadada",
+                        "on-primary-fixed": "#1c1b1b",
+                        "tertiary": "#000000",
+                        "on-secondary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed": "#e2e2e2",
+                        "secondary-fixed-dim": "#ffb5a1",
+                        "on-error": "#ffffff",
+                        "inverse-on-surface": "#f1f1f1",
+                        "terracotta-accent": "#B35C44",
+                        "error-rust": "#A64D3B",
+                        "surface-container-low": "#f4f3f3",
+                        "primary-fixed-dim": "#c8c6c5",
+                        "outline-variant": "#c4c7c7",
+                        "primary": "#000000",
+                        "on-tertiary": "#ffffff",
+                        "inverse-surface": "#2f3131",
+                        "parchment-bg": "#F5F5F5",
+                        "surface": "#f9f9f9",
+                        "ink-border": "#1A1A1A",
+                        "on-tertiary-container": "#838484",
+                        "secondary": "#974730",
+                        "on-primary-fixed-variant": "#474746",
+                        "secondary-container": "#fe987c",
+                        "background": "#f9f9f9",
+                        "charcoal-text": "#1A1A1A",
+                        "tertiary-fixed-dim": "#c6c6c7",
+                        "outline": "#747878",
+                        "success-sage": "#6B7D6A",
+                        "surface-bright": "#f9f9f9",
+                        "surface-container": "#eeeeee",
+                        "on-secondary-fixed-variant": "#79301b",
+                        "on-primary-container": "#858383",
+                        "inverse-primary": "#c8c6c5",
+                        "on-background": "#1a1c1c",
+                        "secondary-fixed": "#ffdbd1",
+                        "error-container": "#ffdad6",
+                        "primary-container": "#1c1b1b",
+                        "surface-variant": "#e2e2e2",
+                        "on-surface-variant": "#444748",
+                        "on-secondary-container": "#772e1a"
+                    },
+                    "spacing": {
+                        "margin-page": "48px",
+                        "stack-md": "16px",
+                        "stack-sm": "8px",
+                        "gutter": "24px",
+                        "stack-lg": "32px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Source Sans 3"],
+                        "data-sm": ["JetBrains Mono"],
+                        "data-lg": ["JetBrains Mono"],
+                        "title-md": ["Playfair Display"],
+                        "headline-lg": ["Playfair Display"],
+                        "label-caps": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "data-sm": ["13px", {"lineHeight": "1.5", "fontWeight": "500"}],
+                        "data-lg": ["24px", {"lineHeight": "1", "fontWeight": "600"}],
+                        "title-md": ["20px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "label-caps": ["11px", {"lineHeight": "1", "letterSpacing": "0.08em", "fontWeight": "700"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .brutalist-card {
+            border: 2px solid #1A1A1A;
+            background-color: white;
+            transition: transform 0.2s ease;
+        }
+        .brutalist-card:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 4px 4px 0px 0px rgba(26, 26, 26, 1);
+        }
+        .hard-shadow {
+            box-shadow: 4px 4px 0px 0px rgba(26, 26, 26, 1);
+        }
+        .chart-grid {
+            background-image: linear-gradient(#D1D1D1 1px, transparent 1px), linear-gradient(90deg, #D1D1D1 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        .custom-select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%231A1A1A'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 0.75rem center;
+            background-size: 1rem;
+        }
+    </style>
+</head>
+<body class="bg-parchment-bg text-on-surface font-body-md min-h-screen">
+<!-- Top Navigation Bar -->
+<header class="bg-parchment-bg border-b-2 border-ink-border sticky top-0 z-50">
+<nav class="flex justify-between items-center w-full px-margin-page py-6 max-w-[1440px] mx-auto">
+<div class="font-headline-lg text-headline-lg font-bold text-tertiary">The Ohtani Factor</div>
+<div class="hidden md:flex gap-8 items-center">
+<a class="font-label-caps text-label-caps text-terracotta-accent border-b-2 border-terracotta-accent pb-1" href="#">Overview</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">Signal Engine</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">Backtest Lab</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors" href="#">Explainability</a>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden lg:flex items-center gap-2 border-2 border-ink-border px-4 py-2 bg-white">
+<span class="material-symbols-outlined text-data-muted">search</span>
+<input class="bg-transparent border-none focus:ring-0 font-data-sm text-data-sm w-32" placeholder="Search signals..." type="text"/>
+</div>
+<button class="bg-primary text-on-primary px-6 py-2 font-label-caps text-label-caps border-2 border-ink-border hover:bg-terracotta-accent transition-colors">Execute Trade</button>
+<div class="flex gap-4">
+<span class="material-symbols-outlined cursor-pointer hover:text-terracotta-accent">notifications</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-terracotta-accent">account_circle</span>
+</div>
+</div>
+</nav>
+</header>
+<main class="max-w-[1440px] mx-auto px-margin-page py-stack-lg">
+<!-- Hero Section -->
+<section class="mb-16">
+<div class="flex flex-col md:flex-row justify-between items-end mb-8 gap-6">
+<div class="max-w-3xl">
+<div class="font-label-caps text-label-caps text-terracotta-accent mb-2">THE OHTANI FACTOR</div>
+<h1 class="font-headline-lg text-[64px] leading-tight mb-4 italic">Quant Research Console</h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">
+                        A narrative-first view of the Ohtani signal experiment, designed for human interpretation as much as technical rigor. Data contract: <span class="font-data-sm font-bold">v1</span> | Updated 2026-06-01T16:02:55Z.
+                    </p>
+</div>
+<div class="text-right">
+<div class="font-label-caps text-label-caps mb-1">DATE WINDOW</div>
+<div class="font-data-sm text-data-sm font-bold bg-white border-2 border-ink-border px-3 py-1">2018-03-06 TO 2025-11-03</div>
+<button class="mt-4 font-label-caps text-label-caps border-2 border-ink-border px-4 py-2 hover:bg-surface-container-high transition-colors">Hide media module</button>
+</div>
+</div>
+<!-- Analyst Note -->
+<div class="bg-terracotta-accent/10 border-l-4 border-terracotta-accent p-6 flex items-start gap-4 hard-shadow mb-12">
+<span class="material-symbols-outlined text-terracotta-accent mt-1">sticky_note_2</span>
+<div>
+<div class="font-label-caps text-label-caps text-terracotta-accent mb-1 uppercase">Analyst Note</div>
+<p class="text-[18px] italic font-medium text-ink-border">"Average cross-asset Sharpe is -0.717, indicating weak broad persistence. We recommend shifting focus to high-convexity tail events in the Signal Engine."</p>
+</div>
+</div>
+</section>
+<!-- Core Metrics Grid -->
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter mb-16">
+<!-- Metric 1 -->
+<div class="brutalist-card p-6">
+<div class="font-label-caps text-label-caps text-on-surface-variant mb-4">TOP RISK-ADJUSTED ASSET</div>
+<div class="font-headline-lg text-[32px] text-primary mb-2">DKNG</div>
+<div class="font-data-sm text-data-sm text-success-sage font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">trending_up</span>
+                    Sharpe 0.217
+                </div>
+</div>
+<!-- Metric 2 -->
+<div class="brutalist-card p-6">
+<div class="font-label-caps text-label-caps text-on-surface-variant mb-4">CROSS-ASSET SHARPE</div>
+<div class="font-headline-lg text-[32px] text-error-rust mb-2">-0.717</div>
+<div class="font-data-sm text-data-sm text-on-surface-variant">Low confidence across 8 assets</div>
+</div>
+<!-- Metric 3 -->
+<div class="brutalist-card p-6">
+<div class="font-label-caps text-label-caps text-on-surface-variant mb-4">AVG CUMULATIVE RETURN</div>
+<div class="font-headline-lg text-[32px] text-error-rust mb-2">-21.06%</div>
+<div class="font-data-sm text-data-sm text-on-surface-variant">Includes transaction costs</div>
+</div>
+<!-- Metric 4 -->
+<div class="brutalist-card p-6 border-error-rust">
+<div class="font-label-caps text-label-caps text-on-surface-variant mb-4">LOWEST SHARPE ASSET</div>
+<div class="font-headline-lg text-[32px] text-primary mb-2">EWJ</div>
+<div class="font-data-sm text-data-sm text-error-rust font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">trending_down</span>
+                    Sharpe -1.497
+                </div>
+</div>
+</section>
+<!-- Module Tabs -->
+<div class="flex flex-wrap items-center gap-2 mb-8 border-b-2 border-ink-border pb-6">
+<div class="font-label-caps text-label-caps mr-4 text-on-surface-variant">RESEARCH MODULES:</div>
+<button class="bg-primary text-on-primary px-4 py-1.5 font-label-caps text-label-caps border-2 border-ink-border">Overview</button>
+<button class="bg-white hover:bg-surface-container-high px-4 py-1.5 font-label-caps text-label-caps border-2 border-ink-border transition-colors">Ohtani Signal Engine</button>
+<button class="bg-white hover:bg-surface-container-high px-4 py-1.5 font-label-caps text-label-caps border-2 border-ink-border transition-colors">Signal Research</button>
+<button class="bg-white hover:bg-surface-container-high px-4 py-1.5 font-label-caps text-label-caps border-2 border-ink-border transition-colors">Backtest Lab</button>
+<button class="bg-white hover:bg-surface-container-high px-4 py-1.5 font-label-caps text-label-caps border-2 border-ink-border transition-colors">Model Explainability</button>
+<button class="bg-white hover:bg-surface-container-high px-4 py-1.5 font-label-caps text-label-caps border-2 border-ink-border transition-colors">Final Findings</button>
+<p class="font-data-sm text-data-sm text-on-surface-variant ml-auto italic">High-level performance, drawdown behavior, and monthly return texture.</p>
+</div>
+<!-- Main Body: Split Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter mb-16">
+<!-- Left Column: Primary Charts -->
+<div class="lg:col-span-8 space-y-gutter">
+<!-- Equity Chart -->
+<div class="brutalist-card p-8">
+<div class="flex justify-between items-start mb-8">
+<div>
+<h2 class="font-title-md text-title-md mb-2">Equity vs Benchmark (DIS)</h2>
+<p class="font-data-sm text-data-sm text-on-surface-variant">Performance trajectory of signal-driven positioning relative to a passive baseline.</p>
+</div>
+<div class="flex gap-2">
+<span class="material-symbols-outlined p-1 border-2 border-ink-border cursor-pointer hover:bg-surface-container-low">zoom_in</span>
+<span class="material-symbols-outlined p-1 border-2 border-ink-border cursor-pointer hover:bg-surface-container-low">download</span>
+</div>
+</div>
+<div class="h-[300px] w-full border-2 border-ink-border p-4 relative chart-grid overflow-hidden">
+<div class="absolute inset-0 p-8 flex flex-col justify-between pointer-events-none">
+<div class="flex justify-between text-[10px] font-mono text-data-muted">
+<span>1.2 —</span>
+<span>1.0 —</span>
+<span>0.8 —</span>
+<span>0.6 —</span>
+<span>0.4 —</span>
+</div>
+</div>
+<!-- Mockup SVG Line -->
+<svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 800 200">
+<path d="M0 80 L50 70 L100 85 L150 60 L200 90 L250 85 L300 110 L350 100 L400 140 L450 130 L500 150 L550 145 L600 130 L650 135 L700 150 L800 160" fill="none" stroke="#6B7D6A" stroke-width="3"></path>
+<path d="M0 100 L50 105 L100 100 L150 115 L200 110 L250 120 L300 130 L350 140 L400 160 L450 165 L500 170 L550 175 L600 180 L650 185 L700 190 L800 195" fill="none" stroke="#B35C44" stroke-dasharray="4" stroke-width="2"></path>
+</svg>
+<div class="absolute bottom-2 left-0 right-0 px-8 flex justify-between font-label-caps text-[10px] text-on-surface-variant">
+<span>2019</span><span>2020</span><span>2021</span><span>2022</span><span>2023</span><span>2024</span><span>2025</span>
+</div>
+</div>
+<div class="flex gap-6 mt-6 justify-center">
+<div class="flex items-center gap-2">
+<div class="w-4 h-1 bg-success-sage"></div>
+<span class="font-label-caps text-label-caps">STRATEGY</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-4 h-1 bg-terracotta-accent border-dashed border-t-2"></div>
+<span class="font-label-caps text-label-caps">BENCHMARK</span>
+</div>
+</div>
+</div>
+<!-- Drawdown Chart -->
+<div class="brutalist-card p-8">
+<div class="flex justify-between items-start mb-8">
+<div>
+<h2 class="font-title-md text-title-md mb-2">Drawdown Profile</h2>
+<p class="font-data-sm text-data-sm text-on-surface-variant">Intra-period peak-to-trough decline analysis.</p>
+</div>
+</div>
+<div class="h-[200px] w-full border-2 border-ink-border bg-surface-container-low overflow-hidden relative">
+<svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 800 100">
+<path d="M0 0 L50 5 L100 2 L150 10 L200 8 L250 15 L300 12 L350 25 L400 35 L450 30 L500 50 L550 45 L600 60 L650 55 L700 80 L800 95 L800 0 L0 0 Z" fill="#B35C44" fill-opacity="0.2" stroke="#B35C44" stroke-width="2"></path>
+</svg>
+<div class="absolute inset-0 flex flex-col justify-between p-4 pointer-events-none">
+<span class="text-[10px] font-mono">0%</span>
+<span class="text-[10px] font-mono">-20%</span>
+<span class="text-[10px] font-mono">-40%</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Sidebar -->
+<div class="lg:col-span-4 space-y-gutter">
+<!-- Focus Asset -->
+<div class="brutalist-card p-6 bg-tertiary text-on-tertiary hard-shadow">
+<div class="font-label-caps text-label-caps text-on-tertiary-container mb-4">FOCUS ASSET</div>
+<div class="relative mb-6">
+<select class="w-full bg-white text-ink-border border-2 border-ink-border px-4 py-3 font-title-md custom-select focus:ring-0">
+<option>DIS</option>
+<option>DKNG</option>
+<option>EWJ</option>
+<option>FLUT</option>
+<option>NKE</option>
+<option>QQQ</option>
+</select>
+</div>
+<div class="space-y-4 border-t border-on-tertiary-fixed-variant pt-6">
+<div class="font-label-caps text-label-caps text-on-tertiary-container mb-2">DIS SNAPSHOT</div>
+<div class="flex justify-between items-center py-2 border-b border-on-tertiary-fixed-variant/30">
+<span class="font-data-sm text-data-sm">Sharpe Ratio</span>
+<span class="font-data-sm text-data-sm font-bold text-error-rust">-1.240</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-on-tertiary-fixed-variant/30">
+<span class="font-data-sm text-data-sm">Sortino Ratio</span>
+<span class="font-data-sm text-data-sm font-bold">-0.932</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-on-tertiary-fixed-variant/30">
+<span class="font-data-sm text-data-sm">Max Drawdown</span>
+<span class="font-data-sm text-data-sm font-bold text-error-rust">-40.12%</span>
+</div>
+<div class="flex justify-between items-center py-2">
+<span class="font-data-sm text-data-sm">Total Trades</span>
+<span class="font-data-sm text-data-sm font-bold">270</span>
+</div>
+</div>
+</div>
+<!-- Asset Leaderboard -->
+<div class="brutalist-card p-6">
+<h3 class="font-label-caps text-label-caps mb-6 border-b-2 border-ink-border pb-2">ASSET LEADERBOARD</h3>
+<div class="space-y-3">
+<div class="flex justify-between items-center p-3 bg-success-sage/10 border-l-4 border-success-sage">
+<div class="font-data-sm text-data-sm font-bold">#1 DKNG</div>
+<div class="font-data-sm text-data-sm text-success-sage">0.217</div>
+</div>
+<div class="flex justify-between items-center p-3 hover:bg-surface-container-low transition-colors">
+<div class="font-data-sm text-data-sm">#2 NKE</div>
+<div class="font-data-sm text-data-sm text-on-surface-variant">-0.377</div>
+</div>
+<div class="flex justify-between items-center p-3 hover:bg-surface-container-low transition-colors">
+<div class="font-data-sm text-data-sm">#3 QQQ</div>
+<div class="font-data-sm text-data-sm text-on-surface-variant">-0.470</div>
+</div>
+<div class="flex justify-between items-center p-3 hover:bg-surface-container-low transition-colors">
+<div class="font-data-sm text-data-sm">#4 SPY</div>
+<div class="font-data-sm text-data-sm text-on-surface-variant">-0.626</div>
+</div>
+<div class="flex justify-between items-center p-3 hover:bg-surface-container-low transition-colors">
+<div class="font-data-sm text-data-sm">#5 FLUT</div>
+<div class="font-data-sm text-data-sm text-on-surface-variant">-0.867</div>
+</div>
+<div class="flex justify-between items-center p-3 hover:bg-surface-container-low transition-colors">
+<div class="font-data-sm text-data-sm">#6 SONY</div>
+<div class="font-data-sm text-data-sm text-on-surface-variant">-0.875</div>
+</div>
+</div>
+<button class="w-full mt-6 py-2 font-label-caps text-label-caps border-2 border-ink-border hover:bg-ink-border hover:text-white transition-all">View All Rankings</button>
+</div>
+</div>
+</div>
+<!-- Monthly Return Heatmap (Full Width) -->
+<section class="brutalist-card p-8 mb-margin-page">
+<div class="flex justify-between items-center mb-8">
+<h2 class="font-title-md text-title-md">Monthly Return Heatmap</h2>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-1 font-label-caps text-[10px]">
+<span>-10%</span>
+<div class="w-24 h-3 bg-gradient-to-r from-error-rust via-surface-container-high to-success-sage border border-ink-border"></div>
+<span>+10%</span>
+</div>
+</div>
+</div>
+<div class="w-full h-32 border-2 border-ink-border flex overflow-hidden">
+<!-- Generating mock heatmap columns -->
+<div class="flex-1 bg-success-sage/80 border-r border-white/20"></div>
+<div class="flex-1 bg-success-sage/40 border-r border-white/20"></div>
+<div class="flex-1 bg-error-rust/20 border-r border-white/20"></div>
+<div class="flex-1 bg-error-rust/60 border-r border-white/20"></div>
+<div class="flex-1 bg-success-sage/20 border-r border-white/20"></div>
+<div class="flex-1 bg-success-sage border-r border-white/20"></div>
+<div class="flex-1 bg-error-rust border-r border-white/20"></div>
+<div class="flex-1 bg-success-sage/10 border-r border-white/20"></div>
+<div class="flex-1 bg-success-sage border-r border-white/20"></div>
+<div class="flex-1 bg-error-rust/80 border-r border-white/20"></div>
+<div class="flex-1 bg-success-sage/40 border-r border-white/20"></div>
+<div class="flex-1 bg-success-sage/90 border-r border-white/20"></div>
+<div class="flex-1 bg-error-rust border-r border-white/20"></div>
+<div class="flex-1 bg-success-sage border-r border-white/20"></div>
+<div class="flex-1 bg-error-rust border-r border-white/20"></div>
+<div class="flex-1 bg-success-sage/50 border-r border-white/20"></div>
+<div class="flex-1 bg-error-rust/30 border-r border-white/20"></div>
+<div class="flex-1 bg-success-sage/60 border-r border-white/20"></div>
+<div class="flex-1 bg-error-rust border-r border-white/20"></div>
+<div class="flex-1 bg-success-sage border-r border-white/20"></div>
+<div class="flex-1 bg-success-sage/80 border-r border-white/20"></div>
+<div class="flex-1 bg-error-rust/40 border-r border-white/20"></div>
+<div class="flex-1 bg-error-rust border-r border-white/20"></div>
+<div class="flex-1 bg-success-sage/20 border-r border-white/20"></div>
+</div>
+<div class="flex justify-between mt-4 font-label-caps text-label-caps text-on-surface-variant">
+<span>JAN 2018</span>
+<span>JAN 2020</span>
+<span>JAN 2022</span>
+<span>JAN 2024</span>
+<span>NOV 2025</span>
+</div>
+</section>
+<!-- Aesthetic Footer Image / Data Visualization Concept -->
+<section class="mb-margin-page">
+<div class="w-full aspect-[21/9] border-2 border-ink-border hard-shadow overflow-hidden group">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A cinematic, high-contrast photograph of a minimalist architectural structure with sharp shadows and clean lines. The image is shot in soft, natural light-mode tones, mirroring a parchment-colored gallery wall. Dramatic, brutalist geometric forms create a sense of structural rigor and intellectual depth, consistent with a high-end quantitative research aesthetic. The palette is dominated by off-whites, charcoals, and a single subtle highlight of terracotta red." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtGd86hdJ6MZmA7RKEPrnU5Mxk0WVomWgau2tCGNBnYadDh1srlZfDLhqfSFuDWA7ZXKTR1FiCy4nNlG2bwamZaaJU8YhDdRZ64S3lFJsw9BRUSfPn0kBUWNbaKGQkVVL77aouQesfcFYVWqPDi9ev8FPld75uDJrO2JrhNY3H-vMYUxykc7X-HJ0oayXjsNJaJhBv6j7cRIbUM1-PsU2bIVCZxyiXRL97ucYJ23jpFte3ysbYGpGSylSR1W9rQTSD7rNItTSvKgE"/>
+<div class="absolute inset-0 bg-gradient-to-t from-ink-border to-transparent opacity-60"></div>
+<div class="absolute bottom-8 left-8 text-white">
+<div class="font-label-caps text-label-caps opacity-80 mb-2">VISUALIZING VOLATILITY</div>
+<div class="font-headline-lg text-headline-lg italic">"The signal is not the noise; it is the pattern within the noise."</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="bg-white border-t-2 border-ink-border py-12">
+<div class="max-w-[1440px] mx-auto px-margin-page flex flex-col md:flex-row justify-between items-center gap-8">
+<div class="font-headline-lg text-headline-lg font-bold text-tertiary">The Ohtani Factor</div>
+<div class="flex gap-8">
+<a class="font-label-caps text-label-caps hover:text-terracotta-accent transition-colors" href="#">Methodology</a>
+<a class="font-label-caps text-label-caps hover:text-terracotta-accent transition-colors" href="#">Privacy</a>
+<a class="font-label-caps text-label-caps hover:text-terracotta-accent transition-colors" href="#">Terms</a>
+<a class="font-label-caps text-label-caps hover:text-terracotta-accent transition-colors" href="#">Contact</a>
+</div>
+<div class="font-data-sm text-data-sm text-on-surface-variant">
+                © 2026 OHTANI FACTOR RESEARCH. ALL RIGHTS RESERVED.
+            </div>
+</div>
+</footer>
+<script>
+        // Simple micro-interaction for the data cards
+        document.querySelectorAll('.brutalist-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                // Potential for adding dynamic sparklines or sound effects
+            });
+        });
+
+        // Simulating some dynamic data updates
+        setInterval(() => {
+            const sharpe = document.querySelector('.text-error-rust');
+            if (sharpe && Math.random() > 0.8) {
+                sharpe.classList.add('scale-105');
+                setTimeout(() => sharpe.classList.remove('scale-105'), 200);
+            }
+        }, 3000);
+    </script>
+</body></html>

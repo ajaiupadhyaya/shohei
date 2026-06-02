@@ -2,18 +2,53 @@
 @tailwind components;
 @tailwind utilities;
 
+@import url("https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap");
+
 body {
-  color: #5b4634;
-  background:
-    radial-gradient(circle at 12% 2%, rgba(209, 145, 89, 0.2), transparent 32%),
-    radial-gradient(circle at 86% 18%, rgba(186, 144, 100, 0.16), transparent 30%),
-    linear-gradient(145deg, #f5ede3 0%, #efe3d4 45%, #f9f1e6 100%);
+  color: #1a1c1c;
+  background-color: #F5F5F5; /* parchment-bg */
   min-height: 100vh;
   letter-spacing: 0.005em;
 }
 
 * {
-  border-color: #dccdb9;
+  border-color: #1A1A1A;
+}
+
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  vertical-align: middle;
+}
+
+.brutalist-card {
+  border: 2px solid #1A1A1A;
+  background-color: #ffffff;
+  border-radius: 0px !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.brutalist-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0px 0px rgba(26, 26, 26, 1);
+}
+
+.hard-shadow {
+  box-shadow: 4px 4px 0px 0px rgba(26, 26, 26, 1) !important;
+  border-radius: 0px !important;
+}
+
+.chart-grid {
+  background-image: linear-gradient(#E5E5E5 1px, transparent 1px), linear-gradient(90deg, #E5E5E5 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.custom-select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%231A1A1A'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 1rem;
+  border-radius: 0px !important;
 }
 
 @layer utilities {
@@ -21,3 +56,4 @@ body {
     text-wrap: balance;
   }
 }
+

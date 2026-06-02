@@ -3,7 +3,6 @@
 import { useMemo, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import clsx from "clsx";
-import Image from "next/image";
 
 import { D3CorrelationHeatmap } from "@/components/d3-correlation-heatmap";
 import { PlotlyChart } from "@/components/plotly-chart";
@@ -37,7 +36,6 @@ const tabs = [
 
 type Tab = (typeof tabs)[number];
 const emptyPoints: AssetPoint[] = [];
-const panelClass = "rounded-3xl border border-[#dccdb9] bg-[#fffaf3]/90 shadow-[0_24px_48px_-34px_rgba(98,72,44,0.35)] backdrop-blur";
 
 const tabDescriptions: Record<Tab, string> = {
   Overview: "High-level performance, drawdown behavior, and monthly return texture.",
@@ -194,488 +192,718 @@ export function DashboardClient({
   const hasPoints = points.length > 0;
 
   return (
-    <div className="warm-dashboard relative mx-auto flex w-full max-w-[1440px] flex-col gap-5 px-4 py-5 sm:gap-6 sm:px-6 sm:py-8">
-      <div className="pointer-events-none absolute -left-24 top-0 hidden h-72 w-72 rounded-full bg-[#c98d5d]/20 blur-3xl md:block" />
-      <div className="pointer-events-none absolute -right-12 top-48 hidden h-72 w-72 rounded-full bg-[#c7a463]/20 blur-3xl md:block" />
-
-      <header className={`${panelClass} overflow-hidden p-5 sm:p-7`}>
-        <div className="flex flex-wrap items-start justify-between gap-5">
-          <div>
-            <p className="text-xs uppercase tracking-[0.22em] text-[#8a5d36]">The Ohtani Factor</p>
-            <h1 className="mt-3 text-2xl font-semibold leading-tight text-[#322214] sm:text-3xl md:text-4xl">
-              Quant Research Console
-            </h1>
-            <p className="mt-3 max-w-4xl text-sm leading-6 text-[#6f5a48]">
-              A narrative-first view of the Ohtani signal experiment, designed for human interpretation as much as technical rigor.
-              Data contract: <span className="font-medium text-[#3a2a1b]">{manifest.schema_version}</span> | Updated{" "}
-              {manifest.generated_at_utc}.
-            </p>
-            <div className="mt-4 inline-flex items-center rounded-full border border-[#d7b799] bg-[#f5eadf] px-3 py-1 text-[11px] text-[#825532] sm:text-xs">
-              Analyst note: {findingsNarrative[2]}
-            </div>
+    <div className="bg-parchment-bg text-on-surface font-body-md min-h-screen">
+      {/* Top Navigation Bar */}
+      <header className="bg-parchment-bg border-b-2 border-ink-border sticky top-0 z-50">
+        <nav className="flex justify-between items-center w-full px-margin-page py-6 max-w-[1440px] mx-auto">
+          <div className="font-headline-lg text-headline-lg font-bold text-tertiary">
+            The Ohtani Factor
           </div>
-          <div className="flex w-full flex-col items-start gap-2 sm:w-auto sm:items-end">
-            <button
-              type="button"
-              onClick={() => setPresentationMode((prev) => !prev)}
-              className="rounded-full border border-[#cfb7a0] bg-[#fdf6ed] px-3 py-1 text-xs text-[#5f4a38] transition hover:border-[#af8161] hover:text-[#7e4f30] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b88b6b]/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#fffaf3]"
-            >
-              {presentationMode ? "Hide media module" : "Show media module"}
-            </button>
-            <p className="text-xs text-[#8a725d]">
-              Date window: {manifest.date_window.start} to {manifest.date_window.end}
-            </p>
-          </div>
-        </div>
-      </header>
-
-      <section className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-        <motion.div whileHover={{ y: -3 }} className={`${panelClass} p-5`}>
-          <p className="text-xs uppercase tracking-wide text-[#8b745f]">Top risk-adjusted asset</p>
-          <p className="mt-2 text-2xl font-semibold text-[#6f5637]">{overview.headline.best_asset_by_sharpe}</p>
-          <p className="mt-1 text-sm text-[#6f5a48]">Sharpe {overview.headline.best_sharpe.toFixed(3)}</p>
-        </motion.div>
-        <motion.div whileHover={{ y: -3 }} className={`${panelClass} p-5`}>
-          <p className="text-xs uppercase tracking-wide text-[#8b745f]">Cross-asset sharpe</p>
-          <p className="mt-2 text-2xl font-semibold text-[#322214]">{overview.headline.avg_sharpe.toFixed(3)}</p>
-          <p className="mt-1 text-sm text-[#6f5a48]">
-            {confidenceLabel} across {manifest.assets.length} assets
-          </p>
-        </motion.div>
-        <motion.div whileHover={{ y: -3 }} className={`${panelClass} p-5`}>
-          <p className="text-xs uppercase tracking-wide text-[#8b745f]">Average cumulative return</p>
-          <p className="mt-2 text-2xl font-semibold text-[#3f6a50]">
-            {pct(overview.headline.avg_cumulative_return_pct)}
-          </p>
-          <p className="mt-1 text-sm text-[#6f5a48]">Includes transaction cost assumptions</p>
-        </motion.div>
-        <motion.div whileHover={{ y: -3 }} className={`${panelClass} p-5`}>
-          <p className="text-xs uppercase tracking-wide text-[#8b745f]">Lowest sharpe asset</p>
-          <p className="mt-2 text-2xl font-semibold text-[#9c5e4a]">{overview.headline.worst_asset_by_sharpe}</p>
-          <p className="mt-1 text-sm text-[#6f5a48]">Sharpe {overview.headline.worst_sharpe.toFixed(3)}</p>
-        </motion.div>
-      </section>
-
-      <section className={`${panelClass} grid gap-5 p-4 sm:p-5 lg:grid-cols-[1fr_2fr]`}>
-        <div className="space-y-3">
-          <label className="text-xs uppercase tracking-wide text-[#8b745f]" htmlFor="asset">
-            Focus asset
-          </label>
-          <select
-            id="asset"
-            className="w-full rounded-xl border border-[#d6c3ad] bg-[#fff8ef] px-3 py-2 text-sm text-[#4f3b2b] outline-none transition focus:border-[#b28764] focus-visible:ring-2 focus-visible:ring-[#b28764]/70"
-            value={asset}
-            onChange={(event) => setAsset(event.target.value)}
-          >
-            {manifest.assets.map((item) => (
-              <option key={item} value={item}>
-                {item}
-              </option>
-            ))}
-          </select>
-          {selectedAssetSummary && (
-            <div className="rounded-2xl border border-[#d9c9b5] bg-[#f8efe4] p-3 text-xs text-[#6f5a48]">
-              <p className="font-semibold text-[#3c2b1d]">{selectedAssetSummary.asset} snapshot</p>
-              <p className="mt-1">Sharpe {selectedAssetSummary.sharpe.toFixed(3)}</p>
-              <p>Sortino {selectedAssetSummary.sortino.toFixed(3)}</p>
-              <p>Max drawdown {pct(selectedAssetSummary.max_drawdown_pct)}</p>
-              <p>Trades {selectedAssetSummary.num_trades}</p>
-            </div>
-          )}
-        </div>
-        <div>
-          <p className="mb-3 text-xs uppercase tracking-wide text-[#8b745f]">Research modules</p>
-          <div
-            className="-mx-1 flex snap-x snap-mandatory gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-            role="tablist"
-            aria-label="Dashboard research modules"
-            onKeyDown={(event) => {
-              if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") {
-                return;
-              }
-              event.preventDefault();
-              const delta = event.key === "ArrowRight" ? 1 : -1;
-              const nextIndex = (activeTabIndex + delta + tabs.length) % tabs.length;
-              setTab(tabs[nextIndex]);
-            }}
-          >
-            {tabs.map((item) => (
+          <div className="hidden md:flex gap-8 items-center">
+            {tabs.slice(0, 4).map((item) => (
               <button
                 key={item}
-                type="button"
                 onClick={() => setTab(item)}
-                role="tab"
-                aria-selected={tab === item}
                 className={clsx(
-                  "snap-start whitespace-nowrap rounded-full border px-3 py-1.5 text-xs transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300/70 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950",
+                  "font-label-caps text-label-caps pb-1 transition-colors outline-none",
                   tab === item
-                    ? "border-[#bc8b67] bg-[#f5e9db] text-[#794d2f]"
-                    : "border-[#dac5ad] text-[#6f5a48] hover:border-[#bd9a7b]"
+                    ? "text-secondary border-b-2 border-secondary font-bold"
+                    : "text-on-surface-variant hover:text-primary"
                 )}
               >
-                {item}
+                {item.replace("Ohtani ", "")}
               </button>
             ))}
           </div>
-          <p className="mt-3 text-sm text-[#6f5a48]">{tabDescriptions[tab]}</p>
-        </div>
-      </section>
-
-      <AnimatePresence mode="wait">
-        <motion.section
-          key={tab}
-          initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
-          transition={{ duration: prefersReducedMotion ? 0.08 : 0.22 }}
-          className="grid gap-4"
-        >
-          {!hasPoints && (
-            <div className={`${panelClass} p-5 text-sm text-[#6f5a48]`}>
-              No time-series points found for <span className="font-semibold text-[#3c2b1d]">{asset}</span>. Try another
-              asset to view charts and diagnostics.
+          <div className="flex items-center gap-6">
+            <div className="hidden lg:flex items-center gap-2 border-2 border-ink-border px-4 py-2 bg-white">
+              <span className="material-symbols-outlined text-data-muted text-[18px]">search</span>
+              <input
+                className="bg-transparent border-none focus:ring-0 font-data-sm text-data-sm w-32 outline-none"
+                placeholder="Search signals..."
+                type="text"
+              />
             </div>
-          )}
-          {tab === "Overview" && (
-            <>
-              <div className={`${panelClass} p-4 sm:p-5`}>
-                <h2 className="mb-2 text-lg font-semibold text-[#2f2013]">Equity vs Benchmark ({asset})</h2>
-                <p className="mb-4 text-sm text-[#6f5a48]">
-                  Performance trajectory of signal-driven positioning relative to a passive baseline.
-                </p>
-                <PlotlyChart
-                  className="h-[300px] sm:h-[360px]"
-                  data={[
-                    {
-                      x: dates,
-                      y: points.map((point) => point.equity_curve),
-                      type: "scatter",
-                      mode: "lines",
-                      name: "Strategy",
-                      line: { color: "#7f5b3f", width: 2.3 },
-                    },
-                    {
-                      x: dates,
-                      y: points.map((point) => point.benchmark_curve),
-                      type: "scatter",
-                      mode: "lines",
-                      name: "Benchmark",
-                      line: { color: "#4f7a66", width: 1.8 },
-                    },
-                  ]}
-                  layout={{ yaxis: { title: { text: "Growth of $1" } } }}
-                />
+            <button
+              onClick={() => alert("Connecting to execution pipeline...")}
+              className="bg-primary text-on-primary px-6 py-2 font-label-caps text-label-caps border-2 border-ink-border hover:bg-secondary transition-colors"
+            >
+              Execute Trade
+            </button>
+            <div className="flex gap-4 items-center">
+              <span className="material-symbols-outlined cursor-pointer hover:text-secondary">notifications</span>
+              <span className="material-symbols-outlined cursor-pointer hover:text-secondary">account_circle</span>
+            </div>
+          </div>
+        </nav>
+      </header>
+
+      <main className="max-w-[1440px] mx-auto px-margin-page py-stack-lg">
+        {/* Hero Section */}
+        <section className="mb-12">
+          <div className="flex flex-col md:flex-row justify-between items-end mb-8 gap-6">
+            <div className="max-w-3xl">
+              <div className="font-label-caps text-label-caps text-secondary mb-2 uppercase">
+                THE OHTANI FACTOR
               </div>
-              <div className="grid gap-4 lg:grid-cols-3">
-                <div className={`${panelClass} p-4 lg:col-span-2`}>
-                  <h3 className="mb-3 text-sm font-semibold text-[#2f2013]">Drawdown profile</h3>
-                  <PlotlyChart
-                    className="h-[240px] sm:h-[280px]"
-                    data={[
-                      {
-                        x: dates,
-                        y: drawdown,
-                        type: "scatter",
-                        mode: "lines",
-                        fill: "tozeroy",
-                        name: "Drawdown %",
-                        line: { color: "#a66a54", width: 2 },
-                      },
-                    ]}
-                    layout={{ yaxis: { title: { text: "Drawdown %" } } }}
-                  />
-                </div>
-                <div className={`${panelClass} p-4`}>
-                  <h3 className="mb-3 text-sm font-semibold text-[#2f2013]">Asset leaderboard</h3>
-                  <div className="space-y-2">
-                    {overview.leaderboard.slice(0, 6).map((row, index) => (
-                      <div
-                        key={row.asset}
-                        className="flex items-center justify-between rounded-xl border border-[#d8c6b0] bg-[#f8eee4] px-3 py-2 text-xs"
-                      >
-                        <span className="text-[#4f3b2b]">
-                          #{index + 1} {row.asset}
-                        </span>
-                        <span className={row.sharpe >= 0 ? "text-[#507459]" : "text-[#9d5f4d]"}>
-                          Sharpe {row.sharpe.toFixed(3)}
-                        </span>
+              <h1 className="font-headline-lg text-[64px] leading-none mb-4 italic font-bold">
+                Quant Research Console
+              </h1>
+              <p className="font-body-md text-body-md text-on-surface-variant max-w-2xl">
+                A narrative-first view of the Ohtani signal experiment, designed for human interpretation as much as technical rigor. Data contract: <span className="font-data-sm font-bold">{manifest.schema_version}</span> | Updated {manifest.generated_at_utc}.
+              </p>
+            </div>
+            <div className="text-right">
+              <div className="font-label-caps text-label-caps mb-1">DATE WINDOW</div>
+              <div className="font-data-sm text-data-sm font-bold bg-white border-2 border-ink-border px-3 py-1">
+                {manifest.date_window.start} TO {manifest.date_window.end}
+              </div>
+              <button
+                onClick={() => setPresentationMode((prev) => !prev)}
+                className="mt-4 font-label-caps text-label-caps border-2 border-ink-border px-4 py-2 hover:bg-surface-container-high transition-colors bg-white"
+              >
+                {presentationMode ? "Hide media module" : "Show media module"}
+              </button>
+            </div>
+          </div>
+
+          {/* Analyst Note */}
+          <div className="bg-secondary/10 border-l-4 border-secondary p-6 flex items-start gap-4 hard-shadow mb-12">
+            <span className="material-symbols-outlined text-secondary mt-1 text-[24px]">sticky_note_2</span>
+            <div>
+              <div className="font-label-caps text-label-caps text-secondary mb-1 uppercase">Analyst Note</div>
+              <p className="text-[18px] italic font-medium text-ink-border">
+                &ldquo;{findingsNarrative[2]} We recommend focusing on asset risk/reward convexities in the backtest dashboard below.&rdquo;
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* Core Metrics Grid */}
+        <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter mb-12">
+          {/* Metric 1 */}
+          <div className="brutalist-card p-6">
+            <div className="font-label-caps text-label-caps text-on-surface-variant mb-4">TOP RISK-ADJUSTED ASSET</div>
+            <div className="font-headline-lg text-[32px] text-primary mb-2 font-bold">{overview.headline.best_asset_by_sharpe}</div>
+            <div className="font-data-sm text-data-sm text-success-sage font-bold flex items-center gap-1">
+              <span className="material-symbols-outlined text-[16px]">trending_up</span>
+              Sharpe {overview.headline.best_sharpe.toFixed(3)}
+            </div>
+          </div>
+          {/* Metric 2 */}
+          <div className="brutalist-card p-6">
+            <div className="font-label-caps text-label-caps text-on-surface-variant mb-4">CROSS-ASSET SHARPE</div>
+            <div className={clsx(
+              "font-headline-lg text-[32px] mb-2 font-bold",
+              overview.headline.avg_sharpe >= 0 ? "text-success-sage" : "text-error-rust"
+            )}>
+              {overview.headline.avg_sharpe.toFixed(3)}
+            </div>
+            <div className="font-data-sm text-data-sm text-on-surface-variant">
+              {confidenceLabel} across {manifest.assets.length} assets
+            </div>
+          </div>
+          {/* Metric 3 */}
+          <div className="brutalist-card p-6">
+            <div className="font-label-caps text-label-caps text-on-surface-variant mb-4">AVG CUMULATIVE RETURN</div>
+            <div className={clsx(
+              "font-headline-lg text-[32px] mb-2 font-bold",
+              overview.headline.avg_cumulative_return_pct >= 0 ? "text-success-sage" : "text-error-rust"
+            )}>
+              {pct(overview.headline.avg_cumulative_return_pct)}
+            </div>
+            <div className="font-data-sm text-data-sm text-on-surface-variant">Includes transaction costs</div>
+          </div>
+          {/* Metric 4 */}
+          <div className="brutalist-card p-6 border-error-rust">
+            <div className="font-label-caps text-label-caps text-on-surface-variant mb-4">LOWEST SHARPE ASSET</div>
+            <div className="font-headline-lg text-[32px] text-primary mb-2 font-bold">{overview.headline.worst_asset_by_sharpe}</div>
+            <div className="font-data-sm text-data-sm text-error-rust font-bold flex items-center gap-1">
+              <span className="material-symbols-outlined text-[16px]">trending_down</span>
+              Sharpe {overview.headline.worst_sharpe.toFixed(3)}
+            </div>
+          </div>
+        </section>
+
+        {/* Module Tabs Selector */}
+        <div className="flex flex-wrap items-center gap-2 mb-8 border-b-2 border-ink-border pb-6">
+          <div className="font-label-caps text-label-caps mr-4 text-on-surface-variant">RESEARCH MODULES:</div>
+          {tabs.map((item) => (
+            <button
+              key={item}
+              onClick={() => setTab(item)}
+              className={clsx(
+                "px-4 py-1.5 font-label-caps text-label-caps border-2 border-ink-border transition-colors outline-none",
+                tab === item
+                  ? "bg-primary text-on-primary"
+                  : "bg-white hover:bg-surface-container-high text-primary"
+              )}
+            >
+              {item}
+            </button>
+          ))}
+          <p className="font-data-sm text-data-sm text-on-surface-variant ml-auto italic hidden xl:block">
+            {tabDescriptions[tab]}
+          </p>
+        </div>
+
+        {/* Tab Animation wrapper */}
+        <AnimatePresence mode="wait">
+          <motion.section
+            key={tab}
+            initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
+            transition={{ duration: prefersReducedMotion ? 0.08 : 0.22 }}
+            className="grid gap-4 w-full"
+          >
+            {!hasPoints && (
+              <div className="brutalist-card p-5 text-sm text-[#1A1A1A]">
+                No time-series points found for <span className="font-semibold text-secondary">{asset}</span>. Select another asset to view charts.
+              </div>
+            )}
+
+            {hasPoints && tab === "Overview" && (
+              <>
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter mb-6">
+                  {/* Left Column (Charts) */}
+                  <div className="lg:col-span-8 space-y-gutter">
+                    {/* Strategy Chart */}
+                    <div className="brutalist-card p-8">
+                      <div className="flex justify-between items-start mb-8 border-b border-outline-variant pb-4">
+                        <div>
+                          <h2 className="font-title-md text-title-md font-bold mb-2">Equity vs Benchmark ({asset})</h2>
+                          <p className="font-data-sm text-data-sm text-on-surface-variant">
+                            Performance trajectory of signal-driven positioning relative to a passive baseline.
+                          </p>
+                        </div>
+                        <div className="flex gap-2">
+                          <span className="material-symbols-outlined p-1 border border-ink-border bg-white cursor-pointer hover:bg-surface-container-low text-[18px]">zoom_in</span>
+                          <span className="material-symbols-outlined p-1 border border-ink-border bg-white cursor-pointer hover:bg-surface-container-low text-[18px]">download</span>
+                        </div>
                       </div>
-                    ))}
+                      <div className="h-[320px] w-full p-4 relative chart-grid border border-ink-border overflow-hidden bg-white">
+                        <PlotlyChart
+                          className="h-full w-full"
+                          data={[
+                            {
+                              x: dates,
+                              y: points.map((point) => point.equity_curve),
+                              type: "scatter",
+                              mode: "lines",
+                              name: "Strategy",
+                              line: { color: "#6B7D6A", width: 2.5 },
+                            },
+                            {
+                              x: dates,
+                              y: points.map((point) => point.benchmark_curve),
+                              type: "scatter",
+                              mode: "lines",
+                              name: "Benchmark",
+                              line: { color: "#B35C44", width: 1.8, dash: "dash" },
+                            },
+                          ]}
+                          layout={{ yaxis: { title: { text: "Growth of $1" } } }}
+                        />
+                      </div>
+                      <div className="flex gap-6 mt-6 justify-center">
+                        <div className="flex items-center gap-2">
+                          <div className="w-6 h-1.5 bg-success-sage"></div>
+                          <span className="font-label-caps text-label-caps">STRATEGY</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <div className="w-6 h-1.5 bg-secondary border-dashed border-t-2"></div>
+                          <span className="font-label-caps text-label-caps">BENCHMARK</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Drawdown Chart */}
+                    <div className="brutalist-card p-8">
+                      <div className="flex justify-between items-start mb-6 border-b border-outline-variant pb-4">
+                        <div>
+                          <h2 className="font-title-md text-title-md font-bold mb-2">Drawdown Profile</h2>
+                          <p className="font-data-sm text-data-sm text-on-surface-variant">
+                            Intra-period peak-to-trough decline analysis.
+                          </p>
+                        </div>
+                      </div>
+                      <div className="h-[220px] w-full p-4 relative chart-grid border border-ink-border overflow-hidden bg-white">
+                        <PlotlyChart
+                          className="h-full w-full"
+                          data={[
+                            {
+                              x: dates,
+                              y: drawdown,
+                              type: "scatter",
+                              mode: "lines",
+                              fill: "tozeroy",
+                              name: "Drawdown %",
+                              line: { color: "#B35C44", width: 2 },
+                            },
+                          ]}
+                          layout={{ yaxis: { title: { text: "Drawdown %" } } }}
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Right Column (Sidebar) */}
+                  <div className="lg:col-span-4 space-y-gutter">
+                    {/* Focus Asset Details */}
+                    <div className="brutalist-card p-6 bg-primary text-on-primary hard-shadow">
+                      <div className="font-label-caps text-label-caps text-data-muted mb-4">FOCUS ASSET</div>
+                      <div className="relative mb-6">
+                        <select
+                          id="asset"
+                          className="w-full bg-white text-ink-border border-2 border-ink-border px-4 py-3 font-title-md font-bold custom-select focus:ring-0 outline-none cursor-pointer"
+                          value={asset}
+                          onChange={(event) => setAsset(event.target.value)}
+                        >
+                          {manifest.assets.map((item) => (
+                            <option key={item} value={item}>
+                              {item}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                      {selectedAssetSummary && (
+                        <div className="space-y-4 border-t border-surface-container/30 pt-6 font-data-sm">
+                          <div className="font-label-caps text-label-caps text-data-muted mb-2">
+                            {selectedAssetSummary.asset} SNAPSHOT
+                          </div>
+                          <div className="flex justify-between items-center py-2 border-b border-surface-container/10">
+                            <span>Sharpe Ratio</span>
+                            <span className={clsx(
+                              "font-bold",
+                              selectedAssetSummary.sharpe >= 0 ? "text-success-sage" : "text-error-rust"
+                            )}>
+                              {selectedAssetSummary.sharpe.toFixed(3)}
+                            </span>
+                          </div>
+                          <div className="flex justify-between items-center py-2 border-b border-surface-container/10">
+                            <span>Sortino Ratio</span>
+                            <span className="font-bold">{selectedAssetSummary.sortino.toFixed(3)}</span>
+                          </div>
+                          <div className="flex justify-between items-center py-2 border-b border-surface-container/10">
+                            <span>Max Drawdown</span>
+                            <span className="font-bold text-error-rust">
+                              {pct(selectedAssetSummary.max_drawdown_pct)}
+                            </span>
+                          </div>
+                          <div className="flex justify-between items-center py-2">
+                            <span>Total Trades</span>
+                            <span className="font-bold">{selectedAssetSummary.num_trades}</span>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+
+                    {/* Asset Leaderboard */}
+                    <div className="brutalist-card p-6 bg-white">
+                      <h3 className="font-label-caps text-label-caps mb-6 border-b-2 border-ink-border pb-2">
+                        ASSET LEADERBOARD
+                      </h3>
+                      <div className="space-y-3">
+                        {overview.leaderboard.slice(0, 6).map((row, index) => (
+                          <div
+                            key={row.asset}
+                            className={clsx(
+                              "flex justify-between items-center p-3 border-l-4 font-data-sm transition-colors",
+                              index === 0
+                                ? "bg-success-sage/10 border-success-sage"
+                                : "hover:bg-surface-container-low border-ink-border"
+                            )}
+                          >
+                            <div className="font-bold">
+                              #{index + 1} {row.asset}
+                            </div>
+                            <div className={row.sharpe >= 0 ? "text-success-sage" : "text-error-rust"}>
+                              {row.sharpe.toFixed(3)}
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                      <button
+                        onClick={() => alert("Leaderboard contains " + manifest.assets.length + " assets.")}
+                        className="w-full mt-6 py-2 font-label-caps text-label-caps border-2 border-ink-border hover:bg-ink-border hover:text-white transition-all bg-white text-primary"
+                      >
+                        View All Rankings
+                      </button>
+                    </div>
                   </div>
                 </div>
-              </div>
-              <div className={`${panelClass} p-4`}>
-                <h3 className="mb-3 text-sm font-semibold text-[#2f2013]">Monthly return heatmap</h3>
-                <PlotlyChart
-                  className="h-[220px] sm:h-[260px]"
-                  data={[{ x: monthly.x, y: ["Monthly Return"], z: monthly.z, type: "heatmap", colorscale: "Viridis", colorbar: { title: { text: "%" } } }]}
-                  layout={{ margin: { l: 70, r: 24, t: 16, b: 60 } }}
-                />
-              </div>
-            </>
-          )}
 
-          {tab === "Ohtani Signal Engine" && (
-            <div className="grid gap-4 lg:grid-cols-[2fr_1fr]">
-              <div className={`${panelClass} p-4 sm:p-5`}>
-                <h2 className="mb-2 text-lg font-semibold text-[#2f2013]">Ohtani Performance Index Timeline</h2>
-                <p className="mb-4 text-sm text-[#6f5a48]">
-                  Signal intensity over time with event overlays to expose human-performance shocks.
-                </p>
-                <PlotlyChart
-                  className="h-[320px] sm:h-[420px]"
-                  data={[
-                    {
-                      x: dates,
-                      y: points.map((point) => point.ohtani_index_simple),
-                      type: "scatter",
-                      mode: "lines",
-                      name: "Index",
-                      line: { color: "#6f5a48", width: 2 },
-                    },
-                    {
-                      x: points.filter((point) => point.attention_shock === 1).map((point) => point.signal_date),
-                      y: points.filter((point) => point.attention_shock === 1).map((point) => point.ohtani_index_simple),
-                      type: "scatter",
-                      mode: "markers",
-                      name: "Attention Shock",
-                      marker: { color: "#7c9a7f", size: 8 },
-                    },
-                    {
-                      x: points.filter((point) => point.bad_game_shock === 1).map((point) => point.signal_date),
-                      y: points.filter((point) => point.bad_game_shock === 1).map((point) => point.ohtani_index_simple),
-                      type: "scatter",
-                      mode: "markers",
-                      name: "Bad Game Shock",
-                      marker: { color: "#c4856d", size: 8 },
-                    },
-                  ]}
-                />
-              </div>
-              <div className={`${panelClass} p-4`}>
-                <h3 className="mb-3 text-sm font-semibold text-[#2f2013]">Top signal days</h3>
-                <div className="space-y-2">
-                  {topSignalDays.map((point) => (
-                    <div
-                      key={`${point.signal_date}-${point.ohtani_index_simple}`}
-                      className="rounded-xl border border-[#d8c6b0] bg-[#f8eee4] p-2 text-xs text-[#5a4432]"
-                    >
-                      <p className="font-semibold">{point.signal_date}</p>
-                      <p>Index: {point.ohtani_index_simple.toFixed(3)}</p>
-                      <p>
-                        HR: {point.home_runs} | Hits: {point.hits} | Total Bases: {point.total_bases}
+                {/* Heatmap Row */}
+                <section className="brutalist-card p-8 mb-6">
+                  <div className="flex justify-between items-center mb-6 border-b border-outline-variant pb-4">
+                    <div>
+                      <h2 className="font-title-md text-title-md font-bold mb-2">Monthly Return Heatmap</h2>
+                      <p className="font-data-sm text-data-sm text-on-surface-variant">
+                        Compounded performance texture mapped across the signal timeline.
                       </p>
                     </div>
-                  ))}
+                    <div className="flex items-center gap-4">
+                      <div className="flex items-center gap-2 font-label-caps text-[10px]">
+                        <span>-10%</span>
+                        <div className="w-24 h-3 bg-gradient-to-r from-error-rust via-surface-container-high to-success-sage border border-ink-border"></div>
+                        <span>+10%</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="h-[240px] w-full p-4 relative border border-ink-border overflow-hidden bg-white">
+                    <PlotlyChart
+                      className="h-full w-full"
+                      data={[{
+                        x: monthly.x,
+                        y: ["Monthly Return"],
+                        z: monthly.z,
+                        type: "heatmap",
+                        colorscale: [
+                          [0, "#A64D3B"], // Rust
+                          [0.5, "#F5F5F5"], // Parchment
+                          [1, "#6B7D6A"] // Sage
+                        ],
+                        colorbar: { title: { text: "%" } }
+                      }]}
+                      layout={{ margin: { l: 70, r: 24, t: 16, b: 60 } }}
+                    />
+                  </div>
+                </section>
+              </>
+            )}
+
+            {hasPoints && tab === "Ohtani Signal Engine" && (
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter mb-6">
+                <div className="lg:col-span-8 brutalist-card p-8">
+                  <div className="flex justify-between items-start mb-6 border-b border-outline-variant pb-4">
+                    <div>
+                      <h2 className="font-title-md text-title-md font-bold mb-2">Ohtani Performance Index Timeline</h2>
+                      <p className="font-data-sm text-data-sm text-on-surface-variant">
+                        Daily signal intensity tracking Ohtani match performance overlays.
+                      </p>
+                    </div>
+                  </div>
+                  <div className="h-[380px] w-full p-4 relative chart-grid border border-ink-border overflow-hidden bg-white">
+                    <PlotlyChart
+                      className="h-full w-full"
+                      data={[
+                        {
+                          x: dates,
+                          y: points.map((point) => point.ohtani_index_simple),
+                          type: "scatter",
+                          mode: "lines",
+                          name: "Index",
+                          line: { color: "#1A1A1A", width: 2 },
+                        },
+                        {
+                          x: points.filter((point) => point.attention_shock === 1).map((point) => point.signal_date),
+                          y: points.filter((point) => point.attention_shock === 1).map((point) => point.ohtani_index_simple),
+                          type: "scatter",
+                          mode: "markers",
+                          name: "Attention Shock",
+                          marker: { color: "#6B7D6A", size: 10, symbol: "circle" },
+                        },
+                        {
+                          x: points.filter((point) => point.bad_game_shock === 1).map((point) => point.signal_date),
+                          y: points.filter((point) => point.bad_game_shock === 1).map((point) => point.ohtani_index_simple),
+                          type: "scatter",
+                          mode: "markers",
+                          name: "Bad Game Shock",
+                          marker: { color: "#A64D3B", size: 10, symbol: "x" },
+                        },
+                      ]}
+                    />
+                  </div>
                 </div>
-              </div>
-            </div>
-          )}
 
-          {tab === "Signal Research" && (
-            <div className="grid gap-4 lg:grid-cols-2">
-              <D3CorrelationHeatmap correlations={correlations} />
-              <div className={`${panelClass} p-4`}>
-                <h3 className="mb-3 text-sm font-semibold text-[#2f2013]">Signal vs next-day return</h3>
-                <PlotlyChart
-                  className="h-[320px] sm:h-[420px]"
-                  data={[
-                    {
-                      x: points.map((point) => point.ohtani_index_simple),
-                      y: points.map((point) => point.ret_next_close_to_close * 100),
-                      type: "scattergl",
-                      mode: "markers",
-                      name: "Observations",
-                      marker: { color: "#7a8f7d", opacity: 0.55, size: 6 },
-                    },
-                  ]}
-                  layout={{ xaxis: { title: { text: "Ohtani Index (simple)" } }, yaxis: { title: { text: "Next Return %" } } }}
-                />
-              </div>
-            </div>
-          )}
-
-          {tab === "Backtest Lab" && (
-            <>
-              <div className={`${panelClass} grid gap-3 p-4 sm:gap-4 lg:grid-cols-4`}>
-                <label className="rounded-2xl border border-[#d8c6b0] bg-[#f8eee4] p-3 text-xs text-[#6f5a48]">
-                  Threshold ({scenarioThreshold.toFixed(2)})
-                  <input
-                    type="range"
-                    min={-0.5}
-                    max={2}
-                    step={0.05}
-                    value={scenarioThreshold}
-                    onChange={(event) => setScenarioThreshold(Number(event.target.value))}
-                    className="mt-2 w-full accent-[#b7825e] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b7825e]/70"
-                  />
-                </label>
-                <label className="rounded-2xl border border-[#d8c6b0] bg-[#f8eee4] p-3 text-xs text-[#6f5a48]">
-                  Transaction Cost bps ({costBps})
-                  <input
-                    type="range"
-                    min={0}
-                    max={25}
-                    step={1}
-                    value={costBps}
-                    onChange={(event) => setCostBps(Number(event.target.value))}
-                    className="mt-2 w-full accent-[#b7825e] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b7825e]/70"
-                  />
-                </label>
-                <label className="rounded-2xl border border-[#d8c6b0] bg-[#f8eee4] p-3 text-xs text-[#6f5a48]">
-                  Slippage bps ({slippageBps})
-                  <input
-                    type="range"
-                    min={0}
-                    max={35}
-                    step={1}
-                    value={slippageBps}
-                    onChange={(event) => setSlippageBps(Number(event.target.value))}
-                    className="mt-2 w-full accent-[#b7825e] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b7825e]/70"
-                  />
-                </label>
-                <label className="flex items-center gap-2 rounded-2xl border border-[#d8c6b0] bg-[#f8eee4] p-3 text-xs text-[#6f5a48]">
-                  <input
-                    type="checkbox"
-                    checked={longShort}
-                    onChange={(event) => setLongShort(event.target.checked)}
-                    className="accent-[#b7825e]"
-                  />
-                  Long / Short
-                </label>
-              </div>
-
-              <div className={`${panelClass} p-4`}>
-                <h2 className="mb-3 text-lg font-semibold text-[#2f2013]">Scenario Equity ({asset})</h2>
-                <PlotlyChart
-                  className="h-[300px] sm:h-[360px]"
-                  data={[
-                    {
-                      x: dates,
-                      y: scenario.strategyCurve,
-                      type: "scatter",
-                      mode: "lines",
-                      name: "Scenario Strategy",
-                      line: { color: "#7f5b3f", width: 2.1 },
-                    },
-                    {
-                      x: dates,
-                      y: scenario.benchmarkCurve,
-                      type: "scatter",
-                      mode: "lines",
-                      name: "Benchmark",
-                      line: { color: "#4f7a66", width: 1.8 },
-                    },
-                  ]}
-                />
-              </div>
-            </>
-          )}
-
-          {tab === "Model Explainability" && (
-            <div className="grid gap-4 lg:grid-cols-2">
-              <div className={`${panelClass} p-4`}>
-                <h3 className="mb-3 text-sm font-semibold text-[#2f2013]">Event study: attention vs bad-game shock</h3>
-                <PlotlyChart
-                  className="h-[300px] sm:h-[360px]"
-                  data={[
-                    {
-                      x: eventStudy.attention_shock.map((item) => `H+${item.horizon_days}`),
-                      y: eventStudy.attention_shock.map((item) => item.avg_return_pct),
-                      type: "bar",
-                      name: "Attention Shock",
-                      marker: { color: "#7c9a7f" },
-                    },
-                    {
-                      x: eventStudy.bad_game_shock.map((item) => `H+${item.horizon_days}`),
-                      y: eventStudy.bad_game_shock.map((item) => item.avg_return_pct),
-                      type: "bar",
-                      name: "Bad Game Shock",
-                      marker: { color: "#c4856d" },
-                    },
-                  ]}
-                  layout={{ barmode: "group", yaxis: { title: { text: "Average Return %" } } }}
-                />
-              </div>
-              <div className={`${panelClass} p-4`}>
-                <h3 className="mb-3 text-sm font-semibold text-[#2f2013]">Feature relationships to target</h3>
-                <div className="space-y-2 text-sm text-[#6f5a48]">
-                  {correlations.matrix
-                    .filter((cell) => cell.x === "ret_next_close_to_close" && cell.y !== "ret_next_close_to_close")
-                    .sort((a, b) => Math.abs(b.value) - Math.abs(a.value))
-                    .slice(0, 8)
-                    .map((cell) => (
+                <div className="lg:col-span-4 brutalist-card p-6 bg-white">
+                  <h3 className="font-label-caps text-label-caps mb-4 border-b-2 border-ink-border pb-2">
+                    TOP SIGNAL DAYS
+                  </h3>
+                  <div className="space-y-3 h-[380px] overflow-y-auto pr-1">
+                    {topSignalDays.map((point) => (
                       <div
-                        key={`${cell.x}-${cell.y}`}
-                        className="flex justify-between rounded-md border border-[#d8c6b0] bg-[#f8eee4] px-3 py-2"
+                        key={`${point.signal_date}-${point.ohtani_index_simple}`}
+                        className="border border-ink-border p-3 text-xs bg-white hover:bg-surface-container-low transition-colors"
                       >
-                        <span>{cell.y.replaceAll("_", " ")}</span>
-                        <span className={cell.value >= 0 ? "text-[#507459]" : "text-[#9d5f4d]"}>
-                          {cell.value.toFixed(3)}
-                        </span>
+                        <div className="flex justify-between items-center font-bold mb-1">
+                          <span className="font-data-sm">{point.signal_date}</span>
+                          <span className="text-secondary">Idx: {point.ohtani_index_simple.toFixed(2)}</span>
+                        </div>
+                        <p className="text-on-surface-variant font-data-sm text-[11px] leading-tight mt-1">
+                          HR: {point.home_runs} | Hits: {point.hits} | TB: {point.total_bases}
+                        </p>
                       </div>
                     ))}
+                  </div>
                 </div>
               </div>
-            </div>
-          )}
+            )}
 
-          {tab === "Final Findings" && (
-            <div className="grid gap-4 lg:grid-cols-[1.4fr_1fr]">
-              <article className={`${panelClass} p-6`}>
-                <h2 className="text-xl font-semibold text-[#2f2013]">Professional summary and analysis</h2>
-                <p className="mt-3 text-sm leading-6 text-[#6f5a48]">{researchSummary.executive_summary}</p>
-                <ul className="mt-4 space-y-2 text-sm text-[#594433]">
-                  {findingsNarrative.map((line) => (
-                    <li key={line} className="rounded-xl border border-[#d8c6b0] bg-[#f8eee4] px-3 py-2">
-                      {line}
-                    </li>
-                  ))}
-                </ul>
-                <p className="mt-4 text-xs text-[#8a725d]">
-                  Educational research only. Findings are exploratory and should not be interpreted as investment advice.
-                </p>
-              </article>
-              <aside className={`${panelClass} p-6`}>
-                <h3 className="text-sm font-semibold uppercase tracking-wide text-[#7f654f]">Research findings</h3>
-                <ul className="mt-3 space-y-2 text-sm text-[#594433]">
-                  {researchSummary.key_findings.map((item) => (
-                    <li key={item} className="rounded-xl border border-[#d8c6b0] bg-[#f8eee4] px-3 py-2">
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-                <h4 className="mt-4 text-xs font-semibold uppercase tracking-wide text-[#8a725d]">Limitations</h4>
-                <ul className="mt-2 space-y-2 text-xs text-[#6f5a48]">
-                  {researchSummary.limitations.map((item) => (
-                    <li key={item} className="rounded-xl border border-[#d8c6b0] bg-[#f8eee4] px-3 py-2">
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-                <p className="mt-3 rounded-xl border border-[#d8be94] bg-[#f8f0e0] px-3 py-2 text-xs text-[#7f6040]">
-                  Verdict: <span className="font-semibold">{researchSummary.verdict.replaceAll("_", " ")}</span>
-                </p>
-                {presentationMode && (
-                  <div className="mt-4 rounded-xl border border-[#d8c6b0] bg-[#f8eee4] p-3">
-                    <p className="mb-2 text-xs uppercase text-[#8a725d]">Presentation media (optional GIF)</p>
-                    <Image
-                      src="/media/ohtani-research-reel.gif"
-                      alt="Optional project storytelling reel"
-                      width={640}
-                      height={352}
-                      className="h-44 w-full rounded-lg object-cover"
-                    />
-                    <p className="mt-2 text-[11px] text-[#8a725d]">
-                      Add your own GIF at <code>/public/media/ohtani-research-reel.gif</code> for demos.
-                    </p>
+            {hasPoints && tab === "Signal Research" && (
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter mb-6">
+                <div className="lg:col-span-6">
+                  <D3CorrelationHeatmap correlations={correlations} />
+                </div>
+                <div className="lg:col-span-6 brutalist-card p-6 bg-white">
+                  <div className="mb-4 border-b-2 border-ink-border pb-2">
+                    <h3 className="font-label-caps text-label-caps text-[#1A1A1A]">SIGNAL VS NEXT-DAY RETURN</h3>
                   </div>
-                )}
-              </aside>
-            </div>
-          )}
-        </motion.section>
-      </AnimatePresence>
+                  <div className="h-[360px] w-full border border-ink-border p-4 bg-white relative chart-grid overflow-hidden">
+                    <PlotlyChart
+                      className="h-full w-full"
+                      data={[
+                        {
+                          x: points.map((point) => point.ohtani_index_simple),
+                          y: points.map((point) => point.ret_next_close_to_close * 100),
+                          type: "scattergl",
+                          mode: "markers",
+                          name: "Observations",
+                          marker: { color: "#6B7D6A", opacity: 0.6, size: 6 },
+                        },
+                      ]}
+                      layout={{
+                        xaxis: { title: { text: "Ohtani Index (simple)" } },
+                        yaxis: { title: { text: "Next Return %" } },
+                      }}
+                    />
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {hasPoints && tab === "Backtest Lab" && (
+              <>
+                <div className="brutalist-card grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 p-6 bg-white mb-6">
+                  <label className="border border-ink-border p-4 bg-parchment-bg font-label-caps text-[11px] font-bold flex flex-col justify-between">
+                    <span>THRESHOLD ({scenarioThreshold.toFixed(2)})</span>
+                    <input
+                      type="range"
+                      min={-0.5}
+                      max={2}
+                      step={0.05}
+                      value={scenarioThreshold}
+                      onChange={(event) => setScenarioThreshold(Number(event.target.value))}
+                      className="mt-3 w-full accent-secondary cursor-pointer"
+                    />
+                  </label>
+                  <label className="border border-ink-border p-4 bg-parchment-bg font-label-caps text-[11px] font-bold flex flex-col justify-between">
+                    <span>TRANSACTION COST BPS ({costBps})</span>
+                    <input
+                      type="range"
+                      min={0}
+                      max={25}
+                      step={1}
+                      value={costBps}
+                      onChange={(event) => setCostBps(Number(event.target.value))}
+                      className="mt-3 w-full accent-secondary cursor-pointer"
+                    />
+                  </label>
+                  <label className="border border-ink-border p-4 bg-parchment-bg font-label-caps text-[11px] font-bold flex flex-col justify-between">
+                    <span>SLIPPAGE BPS ({slippageBps})</span>
+                    <input
+                      type="range"
+                      min={0}
+                      max={35}
+                      step={1}
+                      value={slippageBps}
+                      onChange={(event) => setSlippageBps(Number(event.target.value))}
+                      className="mt-3 w-full accent-secondary cursor-pointer"
+                    />
+                  </label>
+                  <label className="flex items-center gap-3 border border-ink-border p-4 bg-parchment-bg font-label-caps text-[11px] font-bold cursor-pointer select-none">
+                    <input
+                      type="checkbox"
+                      checked={longShort}
+                      onChange={(event) => setLongShort(event.target.checked)}
+                      className="accent-secondary h-4 w-4 border-2 border-ink-border"
+                    />
+                    <span>LONG / SHORT STRATEGY</span>
+                  </label>
+                </div>
+
+                <div className="brutalist-card p-8 bg-white mb-6">
+                  <div className="flex justify-between items-start mb-6 border-b border-outline-variant pb-4">
+                    <div>
+                      <h2 className="font-title-md text-title-md font-bold mb-2">Scenario Equity ({asset})</h2>
+                      <p className="font-data-sm text-data-sm text-on-surface-variant">
+                        Simulated compounding profile with customized transaction friction.
+                      </p>
+                    </div>
+                  </div>
+                  <div className="h-[340px] w-full p-4 relative chart-grid border border-ink-border overflow-hidden bg-white">
+                    <PlotlyChart
+                      className="h-full w-full"
+                      data={[
+                        {
+                          x: dates,
+                          y: scenario.strategyCurve,
+                          type: "scatter",
+                          mode: "lines",
+                          name: "Scenario Strategy",
+                          line: { color: "#6B7D6A", width: 2.5 },
+                        },
+                        {
+                          x: dates,
+                          y: scenario.benchmarkCurve,
+                          type: "scatter",
+                          mode: "lines",
+                          name: "Benchmark",
+                          line: { color: "#B35C44", width: 1.8, dash: "dash" },
+                        },
+                      ]}
+                    />
+                  </div>
+                </div>
+              </>
+            )}
+
+            {hasPoints && tab === "Model Explainability" && (
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter mb-6">
+                <div className="lg:col-span-6 brutalist-card p-6 bg-white">
+                  <h3 className="font-label-caps text-label-caps mb-4 border-b border-outline-variant pb-2">
+                    EVENT STUDY: ATTENTION VS BAD-GAME SHOCK
+                  </h3>
+                  <div className="h-[320px] w-full border border-ink-border p-4 bg-white relative chart-grid overflow-hidden">
+                    <PlotlyChart
+                      className="h-full w-full"
+                      data={[
+                        {
+                          x: eventStudy.attention_shock.map((item) => `H+${item.horizon_days}`),
+                          y: eventStudy.attention_shock.map((item) => item.avg_return_pct),
+                          type: "bar",
+                          name: "Attention Shock",
+                          marker: { color: "#6B7D6A" },
+                        },
+                        {
+                          x: eventStudy.bad_game_shock.map((item) => `H+${item.horizon_days}`),
+                          y: eventStudy.bad_game_shock.map((item) => item.avg_return_pct),
+                          type: "bar",
+                          name: "Bad Game Shock",
+                          marker: { color: "#A64D3B" },
+                        },
+                      ]}
+                      layout={{ barmode: "group", yaxis: { title: { text: "Average Return %" } } }}
+                    />
+                  </div>
+                </div>
+
+                <div className="lg:col-span-6 brutalist-card p-6 bg-white">
+                  <h3 className="font-label-caps text-label-caps mb-4 border-b border-outline-variant pb-2">
+                    FEATURE RELATIONSHIPS TO TARGET
+                  </h3>
+                  <div className="space-y-2 max-h-[320px] overflow-y-auto pr-1">
+                    {correlations.matrix
+                      .filter((cell) => cell.x === "ret_next_close_to_close" && cell.y !== "ret_next_close_to_close")
+                      .sort((a, b) => Math.abs(b.value) - Math.abs(a.value))
+                      .slice(0, 8)
+                      .map((cell) => (
+                        <div
+                          key={`${cell.x}-${cell.y}`}
+                          className="flex justify-between border border-ink-border bg-parchment-bg px-4 py-3 font-data-sm text-sm"
+                        >
+                          <span className="capitalize">{cell.y.replaceAll("_", " ")}</span>
+                          <span className={clsx(
+                            "font-bold",
+                            cell.value >= 0 ? "text-success-sage" : "text-error-rust"
+                          )}>
+                            {cell.value.toFixed(3)}
+                          </span>
+                        </div>
+                      ))}
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {hasPoints && tab === "Final Findings" && (
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter mb-12">
+                <article className="lg:col-span-8 brutalist-card p-8 bg-white">
+                  <h2 className="font-title-md text-headline-lg mb-4 font-bold border-b border-outline-variant pb-2">
+                    Professional Summary & Analysis
+                  </h2>
+                  <p className="text-body-md text-on-surface-variant leading-relaxed mb-6">
+                    {researchSummary.executive_summary}
+                  </p>
+                  <div className="space-y-3">
+                    {findingsNarrative.map((line, idx) => (
+                      <div key={idx} className="border border-ink-border bg-parchment-bg px-4 py-3 font-data-sm text-sm flex gap-3 items-start">
+                        <span className="font-bold text-secondary">0{idx + 1}.</span>
+                        <span>{line}</span>
+                      </div>
+                    ))}
+                  </div>
+                  <p className="mt-8 text-xs text-data-muted italic border-t border-outline-variant pt-4">
+                    Disclaimer: Educational research only. Findings are purely exploratory and do not constitute financial or investment advice.
+                  </p>
+                </article>
+
+                <aside className="lg:col-span-4 space-y-gutter">
+                  <div className="brutalist-card p-6 bg-white">
+                    <h3 className="font-label-caps text-label-caps mb-4 border-b border-outline-variant pb-2">
+                      KEY FINDINGS
+                    </h3>
+                    <ul className="space-y-3 font-data-sm text-xs">
+                      {researchSummary.key_findings.map((item, idx) => (
+                        <li key={idx} className="border border-ink-border bg-parchment-bg p-3">
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                    <h4 className="font-label-caps text-[10px] text-data-muted mt-6 mb-2">LIMITATIONS</h4>
+                    <ul className="space-y-2 font-data-sm text-[11px] text-on-surface-variant">
+                      {researchSummary.limitations.map((item, idx) => (
+                        <li key={idx}>• {item}</li>
+                      ))}
+                    </ul>
+                    <div className="mt-6 border-t-2 border-ink-border pt-4">
+                      <p className="font-data-sm text-sm p-3 bg-secondary/10 border border-secondary text-secondary font-bold uppercase text-center">
+                        Verdict: {researchSummary.verdict.replaceAll("_", " ")}
+                      </p>
+                    </div>
+                  </div>
+
+                  {presentationMode && (
+                    <div className="brutalist-card overflow-hidden group border-2 border-ink-border hard-shadow">
+                      <div className="w-full aspect-[21/9] overflow-hidden relative">
+                        <img
+                          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                          alt="Brutalist architectural console placeholder"
+                          src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtGd86hdJ6MZmA7RKEPrnU5Mxk0WVomWgau2tCGNBnYadDh1srlZfDLhqfSFuDWA7ZXKTR1FiCy4nNlG2bwamZaaJU8YhDdRZ64S3lFJsw9BRUSfPn0kBUWNbaKGQkVVL77aouQesfcFYVWqPDi9ev8FPld75uDJrO2JrhNY3H-vMYUxykc7X-HJ0oayXjsNJaJhBv6j7cRIbUM1-PsU2bIVCZxyiXRL97ucYJ23jpFte3ysbYGpGSylSR1W9rQTSD7rNItTSvKgE"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-ink-border to-transparent opacity-60"></div>
+                        <div className="absolute bottom-4 left-4 text-white">
+                          <div className="font-label-caps text-[10px] opacity-80 mb-1">VISUALIZING VOLATILITY</div>
+                          <div className="font-title-md text-sm italic">&ldquo;The signal is the pattern.&rdquo;</div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </aside>
+              </div>
+            )}
+          </motion.section>
+        </AnimatePresence>
+      </main>
+
+      {/* Footer */}
+      <footer className="bg-white border-t-2 border-ink-border py-12 mt-16">
+        <div className="max-w-[1440px] mx-auto px-margin-page flex flex-col md:flex-row justify-between items-center gap-8">
+          <div className="font-headline-lg text-headline-lg font-bold text-tertiary">
+            The Ohtani Factor
+          </div>
+          <div className="flex gap-8">
+            <a href="#" className="font-label-caps text-label-caps hover:text-secondary transition-colors text-primary font-bold">Methodology</a>
+            <a href="#" className="font-label-caps text-label-caps hover:text-secondary transition-colors text-primary font-bold">Privacy</a>
+            <a href="#" className="font-label-caps text-label-caps hover:text-secondary transition-colors text-primary font-bold">Terms</a>
+            <a href="#" className="font-label-caps text-label-caps hover:text-secondary transition-colors text-primary font-bold">Contact</a>
+          </div>
+          <div className="font-data-sm text-data-sm text-on-surface-variant">
+            © 2026 OHTANI FACTOR RESEARCH. ALL RIGHTS RESERVED.
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }

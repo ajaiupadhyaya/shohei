@@ -32,16 +32,16 @@ export function D3CorrelationHeatmap({ correlations }: Props) {
 
     const xScale = scaleBand(labels, [margin.left, width - margin.right]).padding(0.05);
     const yScale = scaleBand(labels, [margin.top, height - margin.bottom]).padding(0.05);
-    const color = scaleLinear<string>().domain([-1, 0, 1]).range(["#ad7f68", "#f6e7d5", "#6f8c71"]);
+    const color = scaleLinear<string>().domain([-1, 0, 1]).range(["#A64D3B", "#F5F5F5", "#6B7D6A"]); // Rust, Parchment, Sage
 
     return { width, height, labels, xScale, yScale, color };
   }, [correlations.columns]);
 
   return (
-    <div className="rounded-3xl border border-[#dccdb9] bg-[#fffaf3]/90 p-4 shadow-[0_24px_48px_-34px_rgba(98,72,44,0.35)] backdrop-blur">
-      <div className="mb-3 flex items-center justify-between">
-        <h3 className="text-sm font-semibold text-[#2f2013]">D3 correlation grid</h3>
-        <span className="text-xs text-[#8a725d]">
+    <div className="brutalist-card p-4">
+      <div className="mb-3 flex items-center justify-between border-b-2 border-ink-border pb-2">
+        <h3 className="font-label-caps text-label-caps text-[#1A1A1A]">D3 CORRELATION GRID</h3>
+        <span className="font-data-sm text-data-sm text-[#444748]">
           {hovered ? `${formatLabel(hovered.y)} vs ${formatLabel(hovered.x)}: ${hovered.value.toFixed(3)}` : "Hover a cell"}
         </span>
       </div>
@@ -64,10 +64,10 @@ export function D3CorrelationHeatmap({ correlations }: Props) {
               y={y}
               width={chart.xScale.bandwidth()}
               height={chart.yScale.bandwidth()}
-              rx={4}
+              rx={0}
               fill={chart.color(cell.value)}
-              stroke={hovered && hovered.x === cell.x && hovered.y === cell.y ? "#694f3a" : "#e8d7c3"}
-              strokeWidth={hovered && hovered.x === cell.x && hovered.y === cell.y ? 1.2 : 0.3}
+              stroke={hovered && hovered.x === cell.x && hovered.y === cell.y ? "#1A1A1A" : "#FFFFFF"}
+              strokeWidth={hovered && hovered.x === cell.x && hovered.y === cell.y ? 2 : 0.5}
               opacity={hovered && hovered.x === cell.x && hovered.y === cell.y ? 1 : 0.92}
               onMouseEnter={() => setHovered(cell)}
               onMouseLeave={() => setHovered(null)}
@@ -87,7 +87,7 @@ export function D3CorrelationHeatmap({ correlations }: Props) {
               y={60}
               textAnchor="end"
               transform={`rotate(-35 ${x + chart.xScale.bandwidth() / 2} 60)`}
-              className="fill-[#8a725d] text-[10px]"
+              className="fill-[#1A1A1A] font-data-sm text-[9px]"
             >
               {formatLabel(label)}
             </text>
@@ -105,7 +105,7 @@ export function D3CorrelationHeatmap({ correlations }: Props) {
               x={140}
               y={y + chart.yScale.bandwidth() / 2 + 3}
               textAnchor="end"
-              className="fill-[#8a725d] text-[10px]"
+              className="fill-[#1A1A1A] font-data-sm text-[9px]"
             >
               {formatLabel(label)}
             </text>

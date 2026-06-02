@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>THE OHTANI FACTOR | Quant Research Console</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,200..900;1,200..900&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 200, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #f9f9f9;
+            color: #1a1c1c;
+            overflow-x: hidden;
+        }
+        .asymmetric-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 0;
+        }
+        .hairline-r { border-right: 1px solid #000000; }
+        .hairline-l { border-left: 1px solid #000000; }
+        .hairline-t { border-top: 1px solid #000000; }
+        .hairline-b { border-bottom: 1px solid #000000; }
+        
+        .heat-map-cell {
+            aspect-ratio: 1 / 1;
+            transition: transform 0.3s ease;
+        }
+        .heat-map-cell:hover {
+            transform: scale(0.95);
+            z-index: 10;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-primary-container": "#858383",
+                      "on-background": "#1a1c1c",
+                      "secondary-fixed-dim": "#bbc3ff",
+                      "tertiary": "#000000",
+                      "on-surface": "#1a1c1c",
+                      "secondary": "#2b49e0",
+                      "surface-dim": "#dadada",
+                      "secondary-container": "#4a65fa",
+                      "primary": "#000000",
+                      "on-tertiary": "#ffffff",
+                      "on-error": "#ffffff",
+                      "on-tertiary-container": "#868381",
+                      "background": "#f9f9f9",
+                      "error": "#ba1a1a",
+                      "on-secondary-fixed-variant": "#002ecb",
+                      "on-primary-fixed": "#1c1b1b",
+                      "surface-container": "#eeeeee",
+                      "on-error-container": "#93000a",
+                      "error-container": "#ffdad6",
+                      "on-primary-fixed-variant": "#474646",
+                      "inverse-primary": "#c8c6c5",
+                      "primary-fixed-dim": "#c8c6c5",
+                      "surface-container-highest": "#e2e2e2",
+                      "outline-variant": "#c4c7c7",
+                      "surface-variant": "#e2e2e2",
+                      "tertiary-fixed": "#e6e1df",
+                      "secondary-fixed": "#dee0ff",
+                      "primary-fixed": "#e5e2e1",
+                      "on-surface-variant": "#444748",
+                      "tertiary-fixed-dim": "#cac6c3",
+                      "on-secondary-fixed": "#000f5c",
+                      "on-primary": "#ffffff",
+                      "on-tertiary-fixed": "#1c1b1a",
+                      "on-secondary-container": "#fffbff",
+                      "tertiary-container": "#1c1b1a",
+                      "surface-container-low": "#f3f3f3",
+                      "outline": "#747878",
+                      "surface": "#f9f9f9",
+                      "inverse-surface": "#2f3131",
+                      "surface-container-lowest": "#ffffff",
+                      "inverse-on-surface": "#f0f1f1",
+                      "on-secondary": "#ffffff",
+                      "primary-container": "#1c1b1b",
+                      "surface-tint": "#5f5e5e",
+                      "surface-container-high": "#e8e8e8",
+                      "on-tertiary-fixed-variant": "#484645",
+                      "surface-bright": "#f9f9f9"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "hairline": "1px",
+                      "section-gap": "160px",
+                      "gutter": "24px",
+                      "unit": "8px",
+                      "margin-edge": "48px"
+              },
+              "fontFamily": {
+                      "headline-lg": ["Bodoni Moda"],
+                      "display-xl": ["Bodoni Moda"],
+                      "label-caps": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "display-lg": ["Bodoni Moda"],
+                      "mono-data": ["Inter"],
+                      "body-md": ["Inter"]
+              },
+              "fontSize": {
+                      "headline-lg": ["48px", {"lineHeight": "56px", "fontWeight": "300"}],
+                      "display-xl": ["120px", {"lineHeight": "110px", "letterSpacing": "-0.04em", "fontWeight": "200"}],
+                      "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "display-lg": ["80px", {"lineHeight": "88px", "letterSpacing": "-0.02em", "fontWeight": "200"}],
+                      "mono-data": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased">
+<!-- TopNavBar -->
+<header class="w-full top-0 sticky bg-background border-b border-primary z-50 flex justify-between items-center px-margin-edge py-unit">
+<div class="font-display-lg text-[40px] leading-none tracking-tighter uppercase text-primary">THE OHTANI FACTOR</div>
+<div class="flex items-center gap-margin-edge">
+<nav class="hidden md:flex gap-gutter">
+<a class="font-label-caps text-label-caps text-primary font-bold border-b-hairline border-primary hover:opacity-70 transition-opacity" href="#">EXHIBITS</a>
+<a class="font-label-caps text-label-caps text-on-primary-container font-light hover:opacity-70 transition-opacity" href="#">NOTES</a>
+<a class="font-label-caps text-label-caps text-on-primary-container font-light hover:opacity-70 transition-opacity" href="#">ARCHIVE</a>
+</nav>
+<div class="flex items-center gap-unit">
+<span class="material-symbols-outlined text-primary cursor-pointer hover:opacity-70">search</span>
+<span class="material-symbols-outlined text-primary cursor-pointer hover:opacity-70">menu</span>
+</div>
+</div>
+</header>
+<div class="flex min-h-screen">
+<!-- SideNavBar -->
+<aside class="hidden md:flex flex-col justify-start items-start pt-section-gap px-gutter h-screen sticky top-0 w-1/4 border-r border-primary bg-background">
+<div class="mb-gutter">
+<div class="font-label-caps text-label-caps text-primary tracking-widest mb-1">DIRECTORY</div>
+<div class="font-mono-data text-mono-data text-on-surface-variant opacity-50 uppercase">V. 2024.01</div>
+</div>
+<nav class="flex flex-col gap-unit w-full">
+<a class="group flex items-center gap-unit font-display-lg text-[32px] text-primary italic translate-x-unit transition-all duration-500" href="#">
+<span class="material-symbols-outlined">analytics</span> EXHIBITS
+                </a>
+<a class="group flex items-center gap-unit font-display-lg text-[32px] text-on-primary-container opacity-30 hover:opacity-100 transition-opacity" href="#">
+<span class="material-symbols-outlined">edit_note</span> NOTES
+                </a>
+<a class="group flex items-center gap-unit font-display-lg text-[32px] text-on-primary-container opacity-30 hover:opacity-100 transition-opacity" href="#">
+<span class="material-symbols-outlined">query_stats</span> SNAPSHOTS
+                </a>
+<a class="group flex items-center gap-unit font-display-lg text-[32px] text-on-primary-container opacity-30 hover:opacity-100 transition-opacity" href="#">
+<span class="material-symbols-outlined">inventory_2</span> ARCHIVE
+                </a>
+</nav>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 w-full bg-background relative">
+<div class="asymmetric-grid border-b border-primary">
+<!-- Hero Exhibit: Chart Area -->
+<section class="col-span-12 lg:col-span-8 p-margin-edge hairline-r min-h-[716px] flex flex-col justify-center">
+<div class="mb-gutter">
+<span class="font-label-caps text-label-caps uppercase text-on-surface-variant mb-2 block">EQUITY VS BENCHMARK [FIG. 01]</span>
+<h2 class="font-headline-lg text-headline-lg max-w-2xl">The trajectory of excess returns visualized as a kinetic study in probability.</h2>
+</div>
+<div class="relative w-full aspect-video bg-surface-container-lowest border border-outline-variant overflow-hidden p-gutter">
+<!-- Simulated Chart Visualization -->
+<div class="w-full h-full relative border-l border-b border-primary">
+<div class="absolute bottom-0 left-0 w-full h-[60%] flex items-end">
+<div class="w-full h-px bg-on-surface-variant opacity-20 absolute top-1/2"></div>
+<svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 1000 400">
+<path d="M0,350 L100,340 L200,360 L300,320 L400,280 L500,290 L600,210 L700,180 L800,220 L900,140 L1000,50" fill="none" stroke="#2b49e0" stroke-width="2" vector-effect="non-scaling-stroke"></path>
+<path d="M0,350 L100,355 L200,345 L300,350 L400,340 L500,355 L600,345 L700,340 L800,330 L900,335 L1000,320" fill="none" stroke="#000000" stroke-dasharray="4" stroke-width="1" vector-effect="non-scaling-stroke"></path>
+</svg>
+</div>
+</div>
+<div class="absolute top-margin-edge right-margin-edge text-right">
+<p class="font-mono-data text-mono-data text-secondary">+18.42%</p>
+<p class="font-label-caps text-[10px] text-on-surface-variant uppercase">ALPHA CONVERGENCE</p>
+</div>
+</div>
+</section>
+<!-- Key Metrics: Data as Art -->
+<section class="col-span-12 lg:col-span-4 flex flex-col">
+<div class="p-margin-edge hairline-b flex-1 flex flex-col justify-center">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase mb-unit">SHARPE RATIO</span>
+<div class="font-display-xl text-display-xl text-primary">3.14</div>
+<p class="font-body-md text-on-surface-variant mt-unit max-w-[200px]">Exceeding standard deviation benchmarks by 1.2 points.</p>
+</div>
+<div class="p-margin-edge flex-1 flex flex-col justify-center">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase mb-unit">ANNUAL RETURNS</span>
+<div class="font-display-xl text-display-xl text-secondary">24.8%</div>
+<p class="font-body-md text-on-surface-variant mt-unit max-w-[200px]">Compounded realized gains across the Ohtani Index.</p>
+</div>
+</section>
+</div>
+<!-- Second Row: Analyst Note & Heatmap -->
+<div class="asymmetric-grid border-b border-primary">
+<!-- Analyst Note -->
+<section class="col-span-12 lg:col-span-5 p-margin-edge hairline-r">
+<span class="font-label-caps text-label-caps uppercase text-primary mb-gutter block">ANALYST NOTE [{{DATA:DOCUMENT:DOCUMENT_4}}]</span>
+<div class="font-body-lg text-body-lg text-on-background leading-relaxed space-y-gutter italic opacity-90">
+<p>The convergence of volatility and high-frequency predictive modeling suggests a structural shift in asset distribution. Our curated dataset identifies "The Ohtani Factor" not as a mere outlier, but as a systematic redefinition of peak performance metrics in modern quantitative finance.</p>
+<p>Observe the tension between the primary charcoal hairlines and the expansive white space—this reflects the clarity we demand from our algorithmic outputs.</p>
+</div>
+<div class="mt-section-gap flex items-center gap-unit">
+<div class="w-12 h-px bg-primary"></div>
+<span class="font-label-caps text-[10px] tracking-[0.2em] uppercase">M. ARCHER | HEAD OF QUANT</span>
+</div>
+</section>
+<!-- Color Field Heatmap -->
+<section class="col-span-12 lg:col-span-7 p-margin-edge">
+<span class="font-label-caps text-label-caps uppercase text-on-surface-variant mb-gutter block">MONTHLY VOLATILITY STUDY</span>
+<div class="grid grid-cols-12 gap-px bg-primary border border-primary">
+<!-- Heatmap as Color Field Study -->
+<div class="heat-map-cell bg-surface-container"></div>
+<div class="heat-map-cell bg-secondary opacity-20"></div>
+<div class="heat-map-cell bg-secondary opacity-40"></div>
+<div class="heat-map-cell bg-secondary opacity-10"></div>
+<div class="heat-map-cell bg-primary"></div>
+<div class="heat-map-cell bg-surface-container"></div>
+<div class="heat-map-cell bg-secondary opacity-60"></div>
+<div class="heat-map-cell bg-secondary opacity-80"></div>
+<div class="heat-map-cell bg-secondary"></div>
+<div class="heat-map-cell bg-surface-container"></div>
+<div class="heat-map-cell bg-secondary opacity-30"></div>
+<div class="heat-map-cell bg-secondary opacity-10"></div>
+<div class="heat-map-cell bg-secondary opacity-90"></div>
+<div class="heat-map-cell bg-primary"></div>
+<div class="heat-map-cell bg-surface-container"></div>
+<div class="heat-map-cell bg-surface-container"></div>
+<div class="heat-map-cell bg-secondary opacity-20"></div>
+<div class="heat-map-cell bg-secondary opacity-50"></div>
+<div class="heat-map-cell bg-surface-container"></div>
+<div class="heat-map-cell bg-secondary opacity-70"></div>
+<div class="heat-map-cell bg-secondary opacity-10"></div>
+<div class="heat-map-cell bg-secondary opacity-30"></div>
+<div class="heat-map-cell bg-primary"></div>
+<div class="heat-map-cell bg-secondary opacity-40"></div>
+<div class="heat-map-cell bg-secondary opacity-10"></div>
+<div class="heat-map-cell bg-surface-container"></div>
+<div class="heat-map-cell bg-secondary opacity-60"></div>
+<div class="heat-map-cell bg-secondary"></div>
+<div class="heat-map-cell bg-surface-container"></div>
+<div class="heat-map-cell bg-secondary opacity-20"></div>
+<div class="heat-map-cell bg-primary"></div>
+<div class="heat-map-cell bg-surface-container"></div>
+<div class="heat-map-cell bg-secondary opacity-40"></div>
+<div class="heat-map-cell bg-secondary opacity-80"></div>
+<div class="heat-map-cell bg-secondary opacity-10"></div>
+<div class="heat-map-cell bg-surface-container"></div>
+</div>
+<div class="mt-gutter flex justify-between">
+<span class="font-mono-data text-[10px] text-on-surface-variant uppercase">JAN '24 — DEC '24</span>
+<div class="flex gap-1 items-center">
+<span class="font-mono-data text-[10px] text-on-surface-variant uppercase">LOW</span>
+<div class="w-20 h-2 bg-gradient-to-r from-surface-container to-secondary"></div>
+<span class="font-mono-data text-[10px] text-on-surface-variant uppercase">PEAK</span>
+</div>
+</div>
+</section>
+</div>
+<!-- Third Row: Asset Leaderboard -->
+<section class="p-margin-edge w-full">
+<div class="flex justify-between items-end mb-gutter">
+<div>
+<span class="font-label-caps text-label-caps uppercase text-on-surface-variant block mb-unit">ASSET LEADERBOARD</span>
+<h3 class="font-headline-lg text-[32px]">Portfolio Concentration</h3>
+</div>
+<div class="font-mono-data text-mono-data uppercase border-b border-primary pb-1 cursor-pointer hover:opacity-70">VIEW FULL CATALOGUE</div>
+</div>
+<div class="w-full space-y-hairline border-t border-primary">
+<div class="flex justify-between items-center py-gutter border-b border-primary hover:bg-surface-container-low transition-colors px-unit">
+<span class="font-mono-data text-mono-data w-12">01</span>
+<span class="font-display-lg text-[24px] flex-1">Global Tech Alpha</span>
+<span class="font-label-caps text-label-caps text-on-primary-container px-unit border border-outline-variant">CORE</span>
+<span class="font-mono-data text-body-md text-right w-32">+12.4%</span>
+</div>
+<div class="flex justify-between items-center py-gutter border-b border-primary hover:bg-surface-container-low transition-colors px-unit">
+<span class="font-mono-data text-mono-data w-12">02</span>
+<span class="font-display-lg text-[24px] flex-1">Emerging Markets ESG</span>
+<span class="font-label-caps text-label-caps text-on-primary-container px-unit border border-outline-variant">SATELLITE</span>
+<span class="font-mono-data text-body-md text-right w-32">+8.9%</span>
+</div>
+<div class="flex justify-between items-center py-gutter border-b border-primary hover:bg-surface-container-low transition-colors px-unit">
+<span class="font-mono-data text-mono-data w-12">03</span>
+<span class="font-display-lg text-[24px] flex-1">Fixed Income Inverse</span>
+<span class="font-label-caps text-label-caps text-on-primary-container px-unit border border-outline-variant">HEDGE</span>
+<span class="font-mono-data text-body-md text-right w-32">-2.1%</span>
+</div>
+<div class="flex justify-between items-center py-gutter border-b border-primary hover:bg-surface-container-low transition-colors px-unit">
+<span class="font-mono-data text-mono-data w-12">04</span>
+<span class="font-display-lg text-[24px] flex-1">Digital Asset Overlay</span>
+<span class="font-label-caps text-label-caps text-on-primary-container px-unit border border-outline-variant">ALTERNATIVE</span>
+<span class="font-mono-data text-body-md text-right w-32">+44.2%</span>
+</div>
+</div>
+</section>
+</main>
+</div>
+<!-- Footer -->
+<footer class="w-full bottom-0 bg-background border-t border-primary flex flex-row justify-between items-center px-margin-edge py-gutter mt-section-gap">
+<div class="font-label-caps text-label-caps text-primary uppercase tracking-widest">© 2024 THE OHTANI FACTOR. DATA AS HIGH ART.</div>
+<div class="flex gap-gutter">
+<a class="font-mono-data text-mono-data uppercase tracking-widest text-on-surface-variant hover:text-secondary transition-colors" href="#">CURATORIAL NOTE</a>
+<a class="font-mono-data text-mono-data uppercase tracking-widest text-on-surface-variant hover:text-secondary transition-colors" href="#">TECHNICAL SPEC</a>
+<a class="font-mono-data text-mono-data uppercase tracking-widest text-on-surface-variant hover:text-secondary transition-colors" href="#">API</a>
+</div>
+</footer>
+<script>
+        // Micro-interaction for the data blocks
+        document.querySelectorAll('.font-display-xl').forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                el.style.transform = 'skewX(-5deg)';
+                el.style.transition = 'transform 0.3s cubic-bezier(0.19, 1, 0.22, 1)';
+            });
+            el.addEventListener('mouseleave', () => {
+                el.style.transform = 'skewX(0deg)';
+            });
+        });
+    </script>
+</body></html>
