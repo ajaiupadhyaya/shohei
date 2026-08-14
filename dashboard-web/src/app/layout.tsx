@@ -1,29 +1,30 @@
 import type { Metadata } from "next";
-import { Playfair_Display, Source_Sans_3, JetBrains_Mono } from "next/font/google";
+import { Fraunces, DM_Sans, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 
-const playfair = Playfair_Display({
+const fraunces = Fraunces({
   subsets: ["latin"],
-  variable: "--font-playfair",
+  variable: "--font-fraunces",
   display: "swap",
 });
 
-const sourceSans = Source_Sans_3({
+const dmSans = DM_Sans({
   subsets: ["latin"],
-  variable: "--font-source-sans",
+  variable: "--font-dm-sans",
   display: "swap",
 });
 
-const jetbrains = JetBrains_Mono({
+const ibmPlex = IBM_Plex_Mono({
   subsets: ["latin"],
-  variable: "--font-jetbrains",
+  weight: ["400", "500"],
+  variable: "--font-ibm-plex",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "The Ohtani Factor Dashboard",
+  title: "The Ohtani Factor",
   description:
-    "Interactive research dashboard for Ohtani-driven quant signal analysis with Plotly and D3.",
+    "A warm, narrative-first research dashboard exploring Ohtani-driven market signals.",
 };
 
 export default function RootLayout({
@@ -34,11 +35,10 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${playfair.variable} ${sourceSans.variable} ${jetbrains.variable} font-body-md antialiased`}
+        className={`${fraunces.variable} ${dmSans.variable} ${ibmPlex.variable} font-body antialiased`}
       >
         {children}
       </body>
     </html>
   );
 }
-
